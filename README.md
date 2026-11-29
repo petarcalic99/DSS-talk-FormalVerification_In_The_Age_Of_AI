@@ -81,7 +81,7 @@ We also tried [Verity](https://github.com/lfglabs-dev/verity) on both experiment
 - **Arithmetic-heavy properties are proved better in Lean.** "Depositing then redeeming never returns more than was deposited" took a few lines, for any state and rate. Certora timed out on it four times at two hours each.
 - **Low-level bugs are out of reach for now.** Verity only imports Solidity constructs it has validated. It rejects experiment 2's `staticcall`, exactly where the bug lives.
 - **The code had to be adapted.** Verity's Solidity importer does not yet model re-entrancy, so a state-changing external call must be a function's last action, and it rejected OpenZeppelin's `SafeERC20`. We proved properties of a model contract with the same vulnerable pricing. Certora also needed the external market modelled, but not the contract rewritten.
-- **The property still decides everything.** The proved property holds even in the vulnerable code, so it does not catch the bug.
+- **Fair deposit: cleaner results, same human work, moved earlier.** We tried to prove experiment 1's fair-deposit rule on the vulnerable code. The proof got stuck at a token transfer to the wrapper, pointing at the cause, and Lean's random tester produced a counterexample. On the fixed code the rule is proved for every reachable state, without Certora's false alarm from an impossible state. But someone had to list every action anyone can take: leave out that token transfer and Lean proves the vulnerable code safe.
 
 ## Takeaways: how the development process should change
 

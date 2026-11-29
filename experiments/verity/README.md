@@ -2,7 +2,7 @@
 
 We tried [Verity](https://github.com/lfglabs-dev/verity) on both experiments and compared it with Certora. Verity is a framework in Lean 4: a contract becomes a Lean model, properties are Lean theorems, and the proofs are written by a person or an AI and checked by Lean's kernel. Verity's Solidity importer generates that model from Solidity source.
 
-> **Status: partial.** Experiment 2 cannot be imported. For experiment 1, a model contract imports in full and one property (round trips never gain) is fully proved over the contract's formulas. The bridge theorem linking those formulas to the imported contract is not written yet, and the properties that catch the bug are planned, not proved.
+> **Status: partial.** Experiment 2 cannot be imported. For experiment 1, a model contract imports in full and two properties are fully proved over the contract's formulas: fair deposit (F2's rule: violated on the vulnerable code, proved on the fix) and round trips never gain. The bridge theorem linking those formulas to the imported contract is not written yet.
 
 ## How Verity differs from Certora
 
@@ -28,6 +28,7 @@ To reproduce, copy this folder's `wrapper/` and `lean/` into a Verity checkout a
 python3 scripts/setup_solc_import.py --version 0.8.34
 lake exe cache get
 lake build Compiler.SolidityImport.Import
+lake env lean lean/FairDeposit.lean
 lake env lean lean/RoundTrip.lean
 ```
 
@@ -68,7 +69,7 @@ Using the return value of a state-changing call (`require(tToken.mint(assets) ==
 - the tToken ledger, the asset ledger and the market are internal, so there are no external calls;
 - `Math.mulDiv` becomes plain checked arithmetic (it differs only above 2^256);
 - the market rate is fixed (the simplified contract accrues no interest), with Compound's floor rounding on mint and redeem;
-- `donate(t)` is an explicit function; the offset is a deployment parameter (`virtualShares = 10^k`).
+- the token ledger has a plain `transferTokens(to, amount)`, as any token does, so anyone can send tokens to the wrapper; the offset is a deployment parameter (`virtualShares = 10^k`).
 
 All ten functions import ([`lean/Model.lean`](lean/Model.lean)). It is the same kind of simplification as Certora's `TTokenMock`, and it is a model for proving properties, not the audited code.
 
@@ -80,8 +81,26 @@ We chose properties where Certora struggled in experiment 1:
 |---|---|---|---|
 | 1 | Exact attacker payout for any donation and any number of zero-share victims; profit ⇔ `a·Σx ≥ a+d+1` | `P8d` witness: timeout | planned |
 | 2 | With offset k, no profit from at most 10^k zero-share victims (k = 0: one victim is only griefing; k = 6: over a million needed) | offset 6 only tested | planned |
-| 3 | Fair deposit over reachable states: shares never exceed backing; without donations deposits are fair; a donation breaks it | counterexamples from unreachable states (F2 witness, V1 calibration) | planned |
+| 3 | F2's fair deposit (a deposit loses at most 10), over reachable states: violated on the vulnerable code, holds on the fix | counterexamples from unreachable states (F2 witness), false alarm on the fix (V1 calibration) | **proved** |
 | 4 | A round trip never gains, from any state | F0 `P9`: 4 × 2 h timeouts; F2 S13: timeout | **proved** |
+
+### Property 3, proved
+
+[`lean/FairDeposit.lean`](lean/FairDeposit.lean) states F2's rule once, `FairDepositRule`: in every reachable state, a deposit of `a` assets gets shares worth at least `a − 10`. "Reachable" means built from the empty wrapper by any sequence of the model's transactions: wrap, unwrap, deposit, redeem, and a plain token transfer to the wrapper.
+
+We tried to prove it on the vulnerable code without supplying the attack:
+
+1. **Natural proof plan:** deposits are priced exactly when shares equal backing, so try to prove that by induction over every transaction. Every case closes except the token transfer, where Lean is left with `S = V + d`, false for any `d > 0`. The stuck case is the alarm, and it points at the cause.
+2. **Concrete counterexample:** what does hold is only shares ≤ backing. Asked whether that is enough, Lean's random tester `plausible` returned 0 shares, 52 tokens of backing, a deposit of 51 worth 0.
+3. **Is it real?** Yes: one token transfer into the empty wrapper reaches that state.
+
+Results:
+
+- `vulnerable_violates_fairDeposit`: the vulnerable code violates the rule, with that counterexample proved reachable.
+- `fixed_satisfies_fairDeposit`: the fix (backing tracked in storage, so a transfer does not move it) satisfies the rule in every reachable state. The same induction goes through.
+- `reachable_S_le_V`: in the vulnerable code, shares never exceed backing in any reachable state, so counterexamples like F2's (999,999 shares worth zero) cannot occur.
+
+Two differences from the CVL rule: only reachable states count (Certora starts from any state satisfying the requires), and the market rate is below 10^19 (above it, the market's own rounding loses more than 10 on any wrapper). Scope: decimals offset 0 and a fixed rate; the "shares = backing" argument relies on the model having no yield inside the wrapper.
 
 ### Property 4, proved
 
@@ -95,12 +114,13 @@ Both hold for any state, any offset and any rate. `#print axioms` lists only Lea
 Two caveats:
 
 - **Not like for like.** F0's `P9` ran on the real lending market code with interest; ours is over the model's formulas with a fixed rate.
-- **It does not detect the bug.** Property 4 bounds what a depositor can gain. The donation bug makes victims get less, down to zero, which still satisfies it. Properties 1 to 3 are the ones about the bug.
+- **It does not detect the bug.** Property 4 bounds what a depositor can gain. The donation bug makes victims get less, down to zero, which still satisfies it. Property 3 is the one that catches it.
 
 ## What we concluded
 
 - **Arithmetic properties suit Lean.** The property that cost Certora eight hours of timeouts is a few lines of proof here, holds for any state, and cannot time out. Lean can also state "for any number of victims" and restrict theorems to reachable states, both of which hurt in experiment 1.
 - **Low-level byte handling does not suit Verity's importer, for now.** Experiment 2 cannot be imported, and the only accepted rewrites either remove the bug or move it into assembly. Certora handled it as written.
 - **The importer forces code changes.** External library assembly (`SafeERC20`) and the lack of a re-entrancy model meant we proved properties of a model contract, not the original. Certora also needed the external world modelled, but not the contract rewritten.
+- **On fair deposit, Lean's results were cleaner.** Both tools flag the vulnerable code. In Lean the failed proof pointed at the cause (a token transfer to the wrapper), `plausible` produced a counterexample, and the fix is proved for every reachable state, with no false alarm and no timeout.
+- **The human work moved, it did not disappear.** With Certora it comes after the run: sorting real alarms from impossible states. With Lean it comes before: listing every action anyone can take, and choosing the fact the proof is built on (here "shares = backing", which only fits this simplified model). Forget an action, like the token transfer, and Lean proves the vulnerable code safe.
 - **The property still decides everything.** Property 4 is proved and blind to the bug. In Lean as in Certora, a proof says exactly what its statement says.
-- **No counterexamples.** When a Lean theorem is false, the proof simply does not go through. Exposing the bug means stating and proving a counterexample theorem yourself.

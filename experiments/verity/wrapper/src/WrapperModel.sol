@@ -88,10 +88,11 @@ contract WrapperModel {
         tBalance[msg.sender] += tTokens;
     }
 
-    /// The attack's direct transfer: backing grows, no shares are minted.
-    function donate(uint256 tTokens) external {
+    /// A plain tToken transfer, as on any ERC-20 ledger. Anyone can send tTokens to any address,
+    /// including the wrapper's: its backing then grows without new shares.
+    function transferTokens(address to, uint256 tTokens) external {
         tBalance[msg.sender] -= tTokens;
-        tBalance[address(this)] += tTokens;
+        tBalance[to] += tTokens;
     }
 
     /*//////////////////////////////////////////////////////////////
