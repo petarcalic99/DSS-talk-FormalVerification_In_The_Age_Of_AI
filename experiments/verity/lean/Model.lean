@@ -21,7 +21,7 @@ solidity_import imported from "wrapper" entry "src/WrapperModel.sol"
   function previewRedeem(uint256)
   function wrap(uint256)
   function unwrap(uint256)
-  function donate(uint256)
+  function transferTokens(address,uint256)
   function deposit(uint256)
   function redeem(uint256)
 end Wrapper.Model
