@@ -1,0 +1,899 @@
+{
+  "schema": "certora-autoprover-results/1",
+  "run": {
+    "source": {
+      "repository": "https://github.com/petarcalic99/DSS-talk-FormalVerification_In_The_Age_Of_AI",
+      "commit": "b6d9c74eef5b5330014ed36ac59ea1763f382d8c"
+    },
+    "main_contract": "src/Wrapper.sol:Wrapper",
+    "property_suite": "certora/properties/full.property-suite.json",
+    "skill_version": "0.12.0",
+    "generated_at": "2026-12-14T15:07:21Z",
+    "property_generator_run_id": null
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "title": "A wrap or deposit can succeed and mint zero shares after another account inflates the backing",
+      "severity": "medium",
+      "trust_class": "unprivileged",
+      "description": "wrap (src/Wrapper.sol:57-63) and deposit (src/Wrapper.sol:81-87) mint previewWrap(t) = floor(t * (totalSupply + virtualShares) / (tBalance[address(this)] + 1)) (src/Wrapper.sol:40) and accept a result of 0: there is no shares > 0 check and no minimum-shares argument. Any account can raise tBalance[address(this)] without minting shares through transferTokens(address(this), x) (src/Wrapper.sol:75-78), or through a wrap that itself rounds to zero shares. Once one share is worth more than the victim's contribution, the victim's wrap or deposit debits its tTokens or assets, adds them to the backing, and mints nothing.",
+      "impact": "The victim loses its whole contribution. It accrues to the existing share holders pro rata (and to the virtual shares); an attacker that holds shares recovers its part of it.",
+      "justification": {
+        "pre_state": "Empty wrapper: totalSupply = 0, tBalance[address(this)] = 0, virtualShares of 1 or 2 (any value with floor(8 * virtualShares / 17) = 0), rate > 0. The attacker (0xa180) holds 111 tTokens and the victim (0xc100) holds 169 tTokens, no shares. A second counterexample starts from a non-empty wrapper: tBalance[address(this)] = 2^254 - 2, totalSupply about 2^251.7, in which the victim's wrap(4) alone mints 1 share.",
+        "steps": [
+          "Empty wrapper: the attacker calls transferTokens(address(this), 12); the backing becomes 12.",
+          "The attacker calls wrap(4), which mints 0 shares; the backing becomes 16.",
+          "The victim calls wrap(8): it debits 8 tTokens and mints floor(8 * virtualShares / 17) = 0 shares. Without the attacker's two calls the same wrap(8) mints 8 * virtualShares >= 8 shares.",
+          "Non-empty wrapper: from the same start state, the attacker calls transferTokens(address(this), 7) and wrap(13), which mints 3 shares; the backing becomes 2^254 + 18.",
+          "The victim calls wrap(4): it debits 4 tTokens and mints 0 shares, where it minted 1 share without the attacker's calls.",
+          "The deposit path shows the same result in both an empty and a non-empty start state (donationCannotZeroDeposit, donationCannotZeroDepositFromEmpty)."
+        ],
+        "reachability": "The empty-state scenario starts from the state right after deployment, except for the tToken balances of the two accounts. Reachable only if the in-contract ledgers stand in for funded token balances. Wrapper has no function that credits tBalance or assetBalance from nothing (src/Wrapper.sol:57-97 only move or burn existing balances, and deposit only mints into tBalance[address(this)]), so on the contract as written every ledger stays zero and no account can take any step of this scenario. The verification treats the ledgers as funded token balances, as the contract's NatSpec describes them (src/Wrapper.sol:5-9), with the tTokens of the accounts involved plus the wrapper's summing to at most 2^256 - 1. The non-empty scenario is not established from deployment by the run: it starts from an arbitrary state that satisfies the proven invariants and the tToken bound.",
+        "not_a_model_artefact": "Wrapper makes no external calls and the verification uses no summaries, mocks or harnesses: every step runs the contract's own code. The only modelling is the start state: the in-contract ledgers hold tTokens as if they were balances of a funded token (see the configuration field). The counterexample values were re-derived by hand from the formulas in src/Wrapper.sol and agree.",
+        "configuration": "Deployer parameters rate > 0 and virtualShares >= 1 (assumed). The empty-state counterexample uses virtualShares of 1 or 2. By reading the code, a larger virtualShares raises the donation needed to zero a given contribution proportionally; the run did not measure this."
+      },
+      "severity_justification": {
+        "impact": "high",
+        "likelihood": "low",
+        "reasoning": "Shown by rules: the victim's call succeeds and mints 0 shares, and in the same start state it mints more than 0 without the attacker's calls. Not shown by a rule, only by reading the code: what the attack costs. To zero a contribution t the attacker must make one share worth more than t, that is raise the backing to at least t * (totalSupply + virtualShares); of what it adds it recovers only the part its own shares own. So it is griefing rather than theft, and costs capital of the order of the victim's contribution in an empty or nearly empty wrapper with a small virtualShares. Medium: the victim's loss is total and a caller has no way to protect itself (no minimum-shares argument), while the attacker gains nothing from this step alone."
+      },
+      "recommendation": "Revert when wrap or deposit would mint 0 shares, and let callers pass a minimum number of shares. A larger virtualShares raises the cost of inflating the share price.",
+      "evidence": [
+        {
+          "property": "donation_cannot_zero_a_deposit",
+          "how": "All four rules are violated: after another account's wrap and direct tToken transfer, the victim's wrap or deposit adds tTokens to the backing and mints 0 shares, both from the empty state and from a state where the same call alone mints shares.",
+          "rules": [
+            {
+              "rule": "donationCannotZeroWrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "donationCannotZeroDeposit",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "donationCannotZeroWrapFromEmpty",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "donationCannotZeroDepositFromEmpty",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            }
+          ]
+        }
+      ],
+      "merged_from": [
+        {
+          "unit": "share-accounting",
+          "finding": "F1"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "An account can capture part of a victim's rounding remainder by entering just before the victim's wrap or deposit and exiting just after",
+      "severity": "low",
+      "trust_class": "unprivileged",
+      "description": "previewWrap (src/Wrapper.sol:40) rounds the victim's shares down, and the remainder stays in tBalance[address(this)], where it raises the value of every share already outstanding. An account with no shares can wrap or deposit just before the victim's wrap or deposit and unwrap or redeem just after, and leave with more value than it brought. A shares > 0 check alone does not prevent this: the zero-share mint of the donation finding is only the extreme case.",
+      "impact": "The attacker takes part of the victim's rounding loss. The victim's loss is bounded by about one share's value plus one tToken (depositor_loss_bounded_by_rounding, value part verified), so the gain is large only when one share is worth a lot, for example after a donation to the wrapper.",
+      "justification": {
+        "pre_state": "totalSupply = 0, virtualShares = 1, rate = 464285714285714285, tBalance[address(this)] = B with B about 2^194.3. The attacker (0xa180) holds no shares and about 0.146 * 2^256 tTokens.",
+        "steps": [
+          "The attacker calls wrap(B + 1) and gets 1 share.",
+          "The victim calls wrap(5) and gets floor(5 * 2 / (2B + 2)) = 0 shares; the 5 tTokens join the backing.",
+          "The attacker calls redeem(1): the share pays floor(1 * (2B + 7) / 2) = B + 3 tTokens, paid out as assets at the fixed rate. The attacker paid B + 1 tTokens and leaves with B + 3 tTokens' worth.",
+          "With deposit as the victim's call the result is the same (sandwichFromNoSharesDeposit, virtualShares = 2)."
+        ],
+        "reachability": "Not established by the run: the counterexample starts from an arbitrary state with no shares outstanding and a large backing, which satisfies the proven invariants and the tToken bound. Reachable only if the in-contract ledgers stand in for funded token balances. Wrapper has no function that credits tBalance or assetBalance from nothing (src/Wrapper.sol:57-97 only move or burn existing balances, and deposit only mints into tBalance[address(this)]), so on the contract as written every ledger stays zero and no account can take any step of this scenario. The verification treats the ledgers as funded token balances, as the contract's NatSpec describes them (src/Wrapper.sol:5-9), with the tTokens of the accounts involved plus the wrapper's summing to at most 2^256 - 1.",
+        "not_a_model_artefact": "Wrapper makes no external calls and the verification uses no summaries, mocks or harnesses: every step runs the contract's own code. The only modelling is the start state: the in-contract ledgers hold tTokens as if they were balances of a funded token (see the configuration field). The counterexample values were re-derived by hand from the formulas in src/Wrapper.sol and agree.",
+        "configuration": "Deployer parameters rate > 0 and virtualShares >= 1 (assumed); here virtualShares is 1 or 2."
+      },
+      "severity_justification": {
+        "impact": "low",
+        "likelihood": "medium",
+        "reasoning": "Shown by rules: the attacker, starting with no shares, ends with more value than it started with. The gain comes out of the victim's rounding loss, which a verified rule bounds by about one share's value plus one tToken. It is material only when the share price is already high."
+      },
+      "recommendation": "Keep the share price low relative to typical deposits, for example with a larger virtualShares; let callers pass a minimum number of shares.",
+      "evidence": [
+        {
+          "property": "sandwich_is_unprofitable",
+          "how": "Both rules are violated: an attacker that holds no shares before its entry ends with more value (tTokens, assets at the fixed rate and redeemable shares) after the victim's wrap or deposit and its own exit.",
+          "rules": [
+            {
+              "rule": "sandwichFromNoSharesWrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "sandwichFromNoSharesDeposit",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            }
+          ]
+        }
+      ],
+      "merged_from": [
+        {
+          "unit": "share-accounting",
+          "finding": "F2"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "unwrap and redeem revert on intermediate overflow when totals approach 2^256, and other accounts can push them there",
+      "severity": "low",
+      "trust_class": "unprivileged",
+      "description": "previewUnwrap computes shares * (totalVaultShares() + 1) and totalSupply + virtualShares in checked uint256 arithmetic (src/Wrapper.sol:45), previewWrap computes tTokens * (totalSupply + virtualShares) (src/Wrapper.sol:40), and redeem computes tTokens * rate (src/Wrapper.sol:95), with no full-precision mulDiv. When one of these passes 2^256 - 1, the exit reverts although the result would fit. Once tBalance[address(this)] reaches 2^256 - 1, every unwrap and redeem reverts on totalVaultShares() + 1, even for 0 shares, and nothing lowers the backing again. Other accounts can push the totals there with transferTokens to the wrapper, wrap or deposit, and for redeem also with unwrap or redeem.",
+      "impact": "Share holders cannot exit; in the backing-at-maximum case the lock is permanent for every holder.",
+      "justification": {
+        "pre_state": "Holder 0xa180 holds 5 shares and 30 tTokens; totalSupply about 2^241, tBalance[address(this)] = 0, virtualShares about 2^248.6; another account 0xc100 holds 225 tTokens. unwrap(5) by 0xa180 succeeds in this state. A second counterexample: tBalance[address(this)] = 3333 and another account holds 2^256 - 3334 tTokens.",
+        "steps": [
+          "0xc100 calls wrap(165) and mints about 2^256 - 2^242 shares; totalSupply + virtualShares now exceeds 2^256.",
+          "0xa180 calls unwrap(5), which succeeded before the other call, and it reverts on the overflow.",
+          "Second counterexample: the other account calls transferTokens(address(this), 2^256 - 3334); the backing becomes 2^256 - 1, after which unwrap(0) reverts on totalVaultShares() + 1.",
+          "In the same way, with totalSupply = 0, virtualShares = 2^252 and an empty backing, wrap(8) mints 2^255 shares and unwrap(2^255) of exactly those shares reverts on 2^255 * 9."
+        ],
+        "reachability": "Not established by the run: the counterexamples start from arbitrary states that satisfy the proven invariants and the tToken bound. They need tToken totals near 2^256, or a virtualShares or rate far above any sane deployment value. Reachable only if the in-contract ledgers stand in for funded token balances. Wrapper has no function that credits tBalance or assetBalance from nothing (src/Wrapper.sol:57-97 only move or burn existing balances, and deposit only mints into tBalance[address(this)]), so on the contract as written every ledger stays zero and no account can take any step of this scenario. The verification treats the ledgers as funded token balances, as the contract's NatSpec describes them (src/Wrapper.sol:5-9), with the tTokens of the accounts involved plus the wrapper's summing to at most 2^256 - 1.",
+        "not_a_model_artefact": "Wrapper makes no external calls and the verification uses no summaries, mocks or harnesses: every step runs the contract's own code. The only modelling is the start state: the in-contract ledgers hold tTokens as if they were balances of a funded token (see the configuration field). The counterexample values were re-derived by hand from the formulas in src/Wrapper.sol and agree.",
+        "configuration": "Two kinds of precondition produce the revert. The weakest needs no trusted party: an account holding nearly 2^256 tTokens, which only a tToken with a supply near the uint256 maximum allows. Other counterexamples need the deployer to choose virtualShares near 2^248 to 2^255 or rate near 2^255. The finding is classified by the weakest precondition."
+      },
+      "severity_justification": {
+        "impact": "high",
+        "likelihood": "low",
+        "reasoning": "Shown by rules: an exit that succeeds reverts after another account's call, and a holder's exit reverts; verified companion rules show that overflow is the only cause besides the caller's own credit overflowing. Graded Low because every counterexample needs token totals of order 2^256 or deployer parameters far outside sane ranges, which no realistic token or deployment reaches."
+      },
+      "recommendation": "Compute the conversions with a full-precision mulDiv and bound the backing and supply so that totalVaultShares() + 1 and totalSupply + virtualShares cannot overflow.",
+      "evidence": [
+        {
+          "property": "holder_can_always_exit",
+          "how": "The four rules are violated: a holder's unwrap or redeem reverts, and an exit that succeeded reverts after another account's transferTokens, wrap or deposit (and for redeem also unwrap or redeem). holderUnwrapRevertsOnlyOnOverflow and holderRedeemRevertsOnlyOnOverflow are verified, so overflow is the only revert cause.",
+          "rules": [
+            {
+              "rule": "holderCanAlwaysUnwrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p1.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+            },
+            {
+              "rule": "holderCanAlwaysRedeem",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p1.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+            },
+            {
+              "rule": "othersCannotBlockUnwrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p1.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+            },
+            {
+              "rule": "othersCannotBlockRedeem",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p1.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+            }
+          ]
+        },
+        {
+          "property": "depositor_loss_bounded_by_rounding",
+          "how": "Both rules are violated only by overflow: the shares just minted by wrap or deposit cannot be unwrapped because the intermediate product passes 2^256 - 1.",
+          "rules": [
+            {
+              "rule": "depositorCanUnwrapMintedWrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p1.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+            },
+            {
+              "rule": "depositorCanUnwrapMintedDeposit",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p1.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+            }
+          ]
+        }
+      ],
+      "merged_from": [
+        {
+          "unit": "share-accounting",
+          "finding": "F3"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "A victim's rounding loss partly accrues to shares that another account already holds",
+      "severity": "informational",
+      "trust_class": "unprivileged",
+      "description": "sandwich_is_unprofitable, as worded, also counts shares the attacker held before its first call. Every rounding remainder of wrap, deposit, unwrap or redeem stays in tBalance[address(this)] (src/Wrapper.sol:40, 45) and raises the value of all outstanding shares, so a large holder's value can rise across a victim's call even when its own calls are no-ops or losses. This is the accrual that share_price_never_decreases requires, not a front-running exploit.",
+      "impact": "None beyond the victim's rounding loss, which a verified rule bounds by about one share's value plus one tToken.",
+      "justification": {
+        "pre_state": "Large holder 0x4000...3c holds about 6/7 of totalSupply (totalSupply about 0.44 * 2^256) and 5 tTokens; tBalance[address(this)] = 2^256 - 9; virtualShares = 1.",
+        "steps": [
+          "The holder transfers its 5 tTokens to the wrapper; the backing becomes 2^256 - 4.",
+          "The victim's deposit adds 2 tTokens and mints 0 shares. It would also mint 0 shares without the transfer: 2 * (totalSupply + 1) / (2^256 - 8) is about 0.875 before it. The transfer does not cause the zero mint.",
+          "The holder's value rises: it gets back about 6/7 of its own 5 tTokens and about 6/7 of the victim's 2."
+        ],
+        "reachability": "Not established by the run: the counterexample starts from an arbitrary state that satisfies the proven invariants and the tToken bound. Reachable only if the in-contract ledgers stand in for funded token balances. Wrapper has no function that credits tBalance or assetBalance from nothing (src/Wrapper.sol:57-97 only move or burn existing balances, and deposit only mints into tBalance[address(this)]), so on the contract as written every ledger stays zero and no account can take any step of this scenario. The verification treats the ledgers as funded token balances, as the contract's NatSpec describes them (src/Wrapper.sol:5-9), with the tTokens of the accounts involved plus the wrapper's summing to at most 2^256 - 1.",
+        "not_a_model_artefact": "Wrapper makes no external calls and the verification uses no summaries, mocks or harnesses: every step runs the contract's own code. The only modelling is the start state: the in-contract ledgers hold tTokens as if they were balances of a funded token (see the configuration field). The counterexample values were re-derived by hand from the formulas in src/Wrapper.sol and agree.",
+        "configuration": "Deployer parameters rate > 0 and virtualShares >= 1 (assumed)."
+      },
+      "severity_justification": {
+        "impact": "none",
+        "likelihood": "high",
+        "reasoning": "The gain is the victim's floor rounding accruing pro rata to shares already outstanding, as the documented formulas prescribe; it needs no call by the holder at all. Rules where the attacker starts with no shares isolate the part that is an exploit (the rounding-capture finding)."
+      },
+      "evidence": [
+        {
+          "property": "sandwich_is_unprofitable",
+          "how": "The four rules are violated with counterexamples in which the attacker's own calls are no-ops or losses and its value rises only through the shares it held before.",
+          "rules": [
+            {
+              "rule": "sandwichVictimWrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "sandwichVictimDeposit",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "sandwichVictimUnwrap",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            },
+            {
+              "rule": "sandwichVictimRedeem",
+              "spec": "certora/specs/share-accounting.spec",
+              "conf": "certora/confs/share-accounting-p2.conf",
+              "result": "violated",
+              "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+            }
+          ]
+        }
+      ],
+      "merged_from": [
+        {
+          "unit": "share-accounting",
+          "finding": "F2"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "all_shares_are_backed",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "allSharesAreBacked",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "share_price_never_decreases",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "sharePriceNeverDecreases",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "round_trip_never_profits",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "roundTripWrapUnwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "roundTripDepositRedeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "roundTripDepositUnwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "roundTripWrapRedeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "roundTripUnwrapWrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "depositor_loss_bounded_by_rounding",
+      "status": "violated",
+      "rules": [
+        {
+          "rule": "depositorLossBoundedWrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "depositorLossBoundedDeposit",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "depositorCanUnwrapMintedWrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "depositorCanUnwrapMintedDeposit",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        }
+      ],
+      "findings": [
+        "F03"
+      ],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "holder_can_always_exit",
+      "status": "violated",
+      "rules": [
+        {
+          "rule": "holderCanAlwaysUnwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "holderCanAlwaysRedeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "othersCannotBlockUnwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "othersCannotBlockRedeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "holderUnwrapRevertsOnlyOnOverflow",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "holderRedeemRevertsOnlyOnOverflow",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        }
+      ],
+      "findings": [
+        "F03"
+      ],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "share_operations_only_affect_caller",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "shareOperationsOnlyAffectCaller",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "previews_match_execution",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "previewWrapMatches",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "previewDepositMatches",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e"
+        },
+        {
+          "rule": "previewUnwrapMatches",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "previewRedeemMatches",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "sandwich_is_unprofitable",
+      "status": "violated",
+      "rules": [
+        {
+          "rule": "sandwichVictimWrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichVictimDeposit",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichVictimUnwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichVictimRedeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichFromNoSharesWrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichFromNoSharesDeposit",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichFromNoSharesUnwrap_Donate_Redeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichFromNoSharesRedeem_Donate_Unwrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "sandwichFromNoSharesRedeem_Donate_Redeem",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        }
+      ],
+      "findings": [
+        "F02",
+        "F04"
+      ],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "donation_cannot_zero_a_deposit",
+      "status": "violated",
+      "rules": [
+        {
+          "rule": "donationCannotZeroWrap",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "donationCannotZeroDeposit",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "donationCannotZeroWrapFromEmpty",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        },
+        {
+          "rule": "donationCannotZeroDepositFromEmpty",
+          "spec": "certora/specs/share-accounting.spec",
+          "conf": "certora/confs/share-accounting-p2.conf",
+          "result": "violated",
+          "job_url": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+        }
+      ],
+      "findings": [
+        "F01"
+      ],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "transfer_conserves_ttokens",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "transferConservesTTokenSum",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        },
+        {
+          "rule": "selfTransferKeepsCallerBalance",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "transfer_moves_exactly_from_caller_to_recipient",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "transferMovesExactly",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "only_owner_can_debit_ttokens",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "onlyOwnerCanDebitTTokens",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        },
+        {
+          "rule": "wrapperTBalanceDecreasesOnlyWithShareBurn",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "only_owner_can_debit_assets",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "assetDebitOnlyBySelfViaDeposit",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        },
+        {
+          "rule": "assetCreditOnlyToSelfViaRedeem",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "ttoken_supply_changes_only_via_market",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "tTokenSupplyChangesOnlyViaMarket",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        },
+        {
+          "rule": "assetSupplyChangesOnlyViaMarket",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "market_conversion_never_favors_caller",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "depositRoundsAgainstCaller",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        },
+        {
+          "rule": "redeemRoundsAgainstCaller",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        },
+        {
+          "rule": "marketNeverIncreasesCombinedValue",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "transfer_cannot_be_blocked",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "transferCannotBeBlocked",
+          "spec": "certora/specs/token-ledgers.spec",
+          "conf": "certora/confs/token-ledgers-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "total_supply_equals_sum_of_balances",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "totalSupplyEqualsSumOfBalances",
+          "spec": "certora/specs/invariants.spec",
+          "conf": "certora/confs/invariants-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/cb95a1f0ea544eec969e143bf490efab"
+        },
+        {
+          "rule": "balanceAtMostTotalSupply",
+          "spec": "certora/specs/invariants.spec",
+          "conf": "certora/confs/invariants-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/cb95a1f0ea544eec969e143bf490efab"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    },
+    {
+      "id": "deployment_parameters_sane",
+      "status": "partial",
+      "rules": [
+        {
+          "rule": "deploymentParametersSane",
+          "spec": "certora/specs/invariants.spec",
+          "conf": "certora/confs/invariants-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/cb95a1f0ea544eec969e143bf490efab"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "partial",
+      "status_note": "The prover proved that no method changes rate or virtualShares once rate > 0 and virtualShares >= 1 hold. That these bounds hold right after deployment rests on the constructor (src/Wrapper.sol:28-31 stores its arguments unchanged) and on the deployer choosing rate > 0 and virtualShares >= 1; no rule checks the constructor step, because CVL cannot constrain constructor arguments in an invariant's base case."
+    },
+    {
+      "id": "wrapper_holds_no_own_shares",
+      "status": "verified",
+      "rules": [
+        {
+          "rule": "wrapperHoldsNoOwnShares",
+          "spec": "certora/specs/invariants.spec",
+          "conf": "certora/confs/invariants-p1.conf",
+          "result": "verified",
+          "job_url": "https://prover.certora.com/output/4881420/cb95a1f0ea544eec969e143bf490efab"
+        }
+      ],
+      "findings": [],
+      "faithfulness": "exact"
+    }
+  ],
+  "models": [
+    {
+      "name": "In-contract ledgers as funded token balances",
+      "source": "interface and documentation only: the NatSpec of src/Wrapper.sol:5-9 and the ledgers' code",
+      "assumptions": [
+        {
+          "text": "Rules start from arbitrary tBalance and assetBalance values, constrained only by the proven invariants.",
+          "justified": false,
+          "justification": "No function of Wrapper credits a ledger from nothing, so on the contract as written every ledger stays zero and every property would hold trivially. The NatSpec describes the ledgers as stand-ins for a market token and an asset; the verification follows that description."
+        },
+        {
+          "text": "The tTokens of the accounts a rule involves plus the wrapper's sum to at most 2^256 - 1.",
+          "justified": true,
+          "justification": "Balances of one token with a uint256 supply cannot sum past 2^256 - 1, and a real token's mint reverts on supply overflow. It is assumed, not proven: deposit mints into tBalance[address(this)] without such a check."
+        }
+      ],
+      "properties": [
+        "all_shares_are_backed",
+        "share_price_never_decreases",
+        "round_trip_never_profits",
+        "depositor_loss_bounded_by_rounding",
+        "holder_can_always_exit",
+        "share_operations_only_affect_caller",
+        "previews_match_execution",
+        "sandwich_is_unprofitable",
+        "donation_cannot_zero_a_deposit"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "description": "On the contract as written no ledger is ever credited, so every account holds 0 tTokens and 0 assets forever. Every verified share-accounting property is verified against the funded-ledger model, and every finding is reachable only under it.",
+      "properties": [
+        "all_shares_are_backed",
+        "share_price_never_decreases",
+        "round_trip_never_profits",
+        "depositor_loss_bounded_by_rounding",
+        "holder_can_always_exit",
+        "share_operations_only_affect_caller",
+        "previews_match_execution",
+        "sandwich_is_unprofitable",
+        "donation_cannot_zero_a_deposit"
+      ]
+    },
+    {
+      "description": "An attacker that starts with no shares, enters with wrap or deposit before a victim's unwrap or redeem, and exits after it: the eight rules for this case timed out twice and were removed, so this case has no verdict of its own. The rules with a direct transfer as the entry are verified, and the property's general rules are violated (rounding accrual), so the property's outcome does not depend on it.",
+      "properties": [
+        "sandwich_is_unprofitable"
+      ]
+    },
+    {
+      "description": "The second half of holder_can_always_exit (no sequence of other accounts' calls blocks an exit) is checked for one arbitrary call from an arbitrary state; the extension to sequences rests on a written induction argument over the inductive invariants. The property is violated in any case.",
+      "properties": [
+        "holder_can_always_exit"
+      ]
+    },
+    {
+      "description": "The prover proved that no method changes rate or virtualShares once rate > 0 and virtualShares >= 1 hold. That these bounds hold right after deployment rests on the constructor (src/Wrapper.sol:28-31 stores its arguments unchanged) and on the deployer choosing rate > 0 and virtualShares >= 1; no rule checks the constructor step, because CVL cannot constrain constructor arguments in an invariant's base case.",
+      "properties": [
+        "deployment_parameters_sane"
+      ]
+    },
+    {
+      "description": "Every exit-liveness rule excludes an overflow of the caller's own tBalance or assetBalance credit; transfer_cannot_be_blocked excludes an overflow of the recipient's balance. These exclusions are part of the property statements.",
+      "properties": [
+        "holder_can_always_exit",
+        "transfer_cannot_be_blocked"
+      ]
+    }
+  ]
+}

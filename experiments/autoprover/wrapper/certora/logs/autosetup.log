@@ -1,0 +1,228 @@
+✓ Using ANTHROPIC_API_KEY from environment variables
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 0 library file(s)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Built source-path contract map: 1 source file(s)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 0 library file(s)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Built source-path contract map: 1 source file(s)
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Created .gitattributes with Certora linguist settings
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Created .gitignore with Certora ignore settings
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Copied DummyERC20Impl.sol to mocks/
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Added DummyERC20Impl to signature database
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Auto-detected build system: foundry
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Auto-detecting foundry configuration...
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Found config file: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/foundry.toml
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Auto-detected foundry file: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/foundry.toml
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Auto-detected profile: default
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Parsing foundry config from /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/foundry.toml (profile: default)
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Parsed foundry config: solc=0.8.28, optimizer=False
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Successfully auto-detected Foundry configuration
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Solc version: 0.8.28
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Optimizer: False (runs: 200)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ === COMPILATION ANALYSIS PHASE ===
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Running compilation analysis to extract method information...
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 0 library file(s)
+[12:56:57] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:56:57] [T140362200453248] [FoundryManager] INFO: ℹ️ Built source-path contract map: 1 source file(s)
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Precomputed EVM versions from build artifacts: {'Wrapper': 'prague'}
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Merged build system config into compilation config
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Running: Compilation analysis
+[12:56:57] [T140362200453248] [Autosetup] INFO: ℹ️ Full command: certoraRun .certora_internal/confs/compilation.conf --compilation_steps_only --dump_asts --msg "Wrapper compilation analysis" --group_id f49c5047-6866-47ad-a4c5-deee5c239976
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Compilation analysis completed successfully
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Processing build json: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/26_12_14_12_56_58_03455765ea/.certora_build.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Processed 30 methods to .certora_internal/all_methods.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Processed 2 source files to .certora_internal/all_sources.json (2 contracts, 0 libraries)
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Copied AST file from .certora_internal/latest/.asts.json to .certora_internal/all_asts.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Building AST parent graph...
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ AST parent graph saved to .certora_internal/all_ast_parent_graph.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Extracting function signatures and creating signature database...
+[12:57:01] [T140362200453248] INFO: ℹ️ Extracted 25 function signatures
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Extracting inheritance info from .certora_internal/all_asts.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Found 0 abstract/interface contracts to skip
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Detected abstract contracts: set()
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ 🔄 Populating signature database with contract_infos and signatures...
+[12:57:01] [T140362200453248] INFO: ℹ️ Populated signature database with 2 contracts (25 total signatures)
+[12:57:01] [T140362200453248] INFO: ℹ️ Signature database dumped to: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/signature_state/signature_database.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Generated signature database: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/signature_state/signature_database.json
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ No contracts with bytes mappings found
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Analyzing AST for .code accesses...
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ No .code accesses found
+[12:57:01] [T140362200453248] [Autosetup] INFO: ℹ️ Running setup_summaries to configure library summaries...
+✓ Using ANTHROPIC_API_KEY from environment variables
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: yes, scripts/tests: no)
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️   - src/Wrapper.sol
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️   - src/Wrapper.sol
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️   - src/Wrapper.sol
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Found 0 library file(s)
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ === AUTOMATIC SUMMARY SETUP ===
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Main contract for analysis: Wrapper
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ LLM analysis not enabled (use --enable-llm flag)
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Matching summaries for Wrapper...
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Found 0 summaries for Wrapper (0 method tuples)
+[12:57:01] [T140362200453248] [SummarySetup] INFO: ℹ️ Wrote /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/certora/specs/summaries/Wrapper_base_summaries.spec with 0 import(s)
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Setup summaries completed successfully
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ === ERC-7201 ANNOTATION PATCHING PHASE ===
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ 🔧 Running ERC-7201 annotation patching...
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Skipping ERC-7201 annotation patching (LLM disabled)
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ === ERC-7201 DETECTION PHASE ===
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ 🔍 Running ERC-7201 storage pattern detection...
+[12:57:02] [T140362200453248] INFO: ℹ️ Scanning 2 Solidity files for ERC-7201 patterns...
+Scanning files:   0%|          | 0/2 [00:00<?, ?it/s]Scanning files: 100%|██████████| 2/2 [00:00<00:00, 11397.57it/s]
+[12:57:02] [T140362200453248] INFO: ℹ️ No ERC-7201 storage patterns found.
+[12:57:02] [T140362200453248] INFO: ℹ️ No ERC-7201 patterns found, no files generated.
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ ✅ ERC-7201 detection completed successfully
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Creating per-contract sanity specs
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Computed import for sanity-Wrapper.spec: import "summaries/Wrapper_base_summaries.spec";
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Computed import for sanity-Wrapper.spec: import "summaries/Wrapper_call_resolution.spec";
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Prepended 2 import(s) to sanity-Wrapper.spec
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ === CACHE WARMUP PHASE ===
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Testing summary compilation...
+[12:57:02] [T140362200453248] [ConfigManager] INFO: ℹ️ Created configuration at /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/test_compilation-Wrapper.conf
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Running compilation test on Wrapper...
+[12:57:02] [T140362200453248] [Autosetup] INFO: ℹ️ Starting typechecker loop for: Compilation test on Wrapper
+[12:57:02] [T140362200453248] [TypecheckerLoop] INFO: ℹ️ Running typechecker (attempt 1/10) with command: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/test_compilation-Wrapper.conf --group_id f49c5047-6866-47ad-a4c5-deee5c239976
+[12:57:05] [T140362200453248] [TypecheckerLoop] INFO: ℹ️ ✓ Typechecker passed after 0 rounds
+[12:57:05] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Typechecker loop completed successfully
+[12:57:05] [T140362200453248] [Autosetup] INFO: ℹ️ ✅ Summary compilation test passed
+[12:57:05] [T140362200453248] [Autosetup] INFO: ℹ️ 🔀 Running warmup for Wrapper
+[12:57:05] [T140362200453248] [Autosetup] INFO: ℹ️ 🚀 Preparing sanity job...
+[12:57:05] [T140362200453248] [Autosetup] INFO: ℹ️ Merged build system config into base config: ['solc', 'solc_evm_version_map']
+[12:57:05] [T140362200453248] [ConfigManager] INFO: ℹ️ Created configuration at /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/certora/confs/Wrapper.conf
+[12:57:05] [T140362200453248] [Autosetup] INFO: ℹ️ Created base config using ConfigManager: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/certora/confs/Wrapper.conf
+[12:57:05] [T140361842898624] [Autosetup] INFO: ℹ️ 🔧 Running typechecker fixes for warmup Wrapper: Wrapper.conf
+[12:57:05] [T140361842898624] [TypecheckerLoop] INFO: ℹ️ Running typechecker (attempt 1/10) with command: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/certora/confs/Wrapper.conf --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --compilation_steps_only
+[12:57:09] [T140361842898624] [TypecheckerLoop] INFO: ℹ️ ✓ Typechecker passed after 0 rounds
+[12:57:09] [T140361842898624] [Autosetup] INFO: ℹ️ ✓ Config OK for warmup Wrapper: Wrapper.conf (no fixes needed)
+[12:57:09] [T140362200453248] [Autosetup] INFO: ℹ️ 🔗 Running call resolution for Wrapper
+[12:57:09] [T140362200453248] INFO: ℹ️ Starting call resolution for Wrapper
+[12:57:09] [T140362200453248] INFO: ℹ️ Call resolution iteration 1 for Wrapper
+[12:57:09] [T140362200453248] INFO: ℹ️ Iteration 1 - running prover for Wrapper
+[12:57:09] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud prover request for call_resolution (cache_key: 02391b9a4dccd9a8...)
+[12:57:09] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/certora/confs/Wrapper.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --msg Wrapper: Wrapper (iteration 1)
+[12:57:13] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 4.7s - https://prover.certora.com/output/4881420/5580dcf4776748238fc2fc5081ab8c53
+[12:57:13] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/5580dcf4776748238fc2fc5081ab8c53
+[12:58:55] [T140362200453248] [CloudRunner] INFO: ℹ️ Job completed successfully: https://prover.certora.com/output/4881420/5580dcf4776748238fc2fc5081ab8c53
+[12:58:55] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Job completed successfully in 101.9s, parsing results...
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ Parsed 35 rule results from 35 checks in job https://prover.certora.com/output/4881420/5580dcf4776748238fc2fc5081ab8c53
+[12:58:57] [T140362200453248] INFO: ℹ️ Found 0 unresolved calls
+[12:58:57] [T140362200453248] INFO: ℹ️ No unresolved calls - converged at iteration 1
+[12:58:57] [T140362200453248] INFO: ℹ️ Iteration 1 completed in 108.89s for Wrapper
+[12:58:57] [T140362200453248] INFO: ℹ️ Call resolution converged after 1 iterations
+[12:58:57] [T140362200453248] INFO: ℹ️ All calls resolved for Wrapper
+[12:58:57] [T140362200453248] INFO: ℹ️ Generated call resolution report: .CertoraProverLiteReports/20261214_125657/Wrapper_call_resolution_report.md
+[12:58:57] [T140362200453248] [Autosetup] INFO: ℹ️ Starting sanity optimization for config: /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/certora/confs/Wrapper.conf
+[12:58:57] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Starting two-stage sanity optimization
+[12:58:57] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Stage 1: Finding optimal loop_iter
+[12:58:57] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Testing 3 loop_iter configurations in parallel with hashing_bound=1024
+[12:58:57] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config Wrapper_sanity_loop_iter_optimization_0.conf with properties: ['loop_iter', 'optimistic_loop', 'optimistic_hashing', 'rule_sanity', 'global_timeout', 'hashing_length_bound']
+[12:58:57] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config Wrapper_sanity_loop_iter_optimization_1.conf with properties: ['loop_iter', 'optimistic_loop', 'optimistic_hashing', 'rule_sanity', 'global_timeout', 'hashing_length_bound']
+[12:58:57] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config Wrapper_sanity_loop_iter_optimization_2.conf with properties: ['loop_iter', 'optimistic_loop', 'optimistic_hashing', 'rule_sanity', 'global_timeout', 'hashing_length_bound']
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ 🚀 Submitting and processing 3 verification jobs...
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ Starting parallel execution for 3 jobs with early termination
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submission for sanity_loop_iter_optimization_0 (cache_key: 48d703538fecb57b...)
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_sanity_loop_iter_optimization_0.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --msg Wrapper: Wrapper_sanity_loop_iter_optimization_0
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submission for sanity_loop_iter_optimization_1 (cache_key: c67851e78b573142...)
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_sanity_loop_iter_optimization_1.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --msg Wrapper: Wrapper_sanity_loop_iter_optimization_1
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submission for sanity_loop_iter_optimization_2 (cache_key: 7663e462575b789a...)
+[12:58:57] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_sanity_loop_iter_optimization_2.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --msg Wrapper: Wrapper_sanity_loop_iter_optimization_2
+[12:59:03] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 5.9s - https://prover.certora.com/output/4881420/c79004c88ef140d4a944af58cd64fda2
+[12:59:03] [T140362200453248] [CloudRunner] INFO: ℹ️ ✓ Successfully submitted Wrapper for sanity_loop_iter_optimization_1 - job_url: https://prover.certora.com/output/4881420/c79004c88ef140d4a944af58cd64fda2
+[12:59:03] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/c79004c88ef140d4a944af58cd64fda2
+[12:59:04] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 6.1s - https://prover.certora.com/output/4881420/9c691ac334774da886f2fc9db6b94c24
+[12:59:04] [T140362200453248] [CloudRunner] INFO: ℹ️ ✓ Successfully submitted Wrapper for sanity_loop_iter_optimization_2 - job_url: https://prover.certora.com/output/4881420/9c691ac334774da886f2fc9db6b94c24
+[12:59:04] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/9c691ac334774da886f2fc9db6b94c24
+[12:59:04] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 6.3s - https://prover.certora.com/output/4881420/07da0c5975114e5dbfcea682fdde669c
+[12:59:04] [T140362200453248] [CloudRunner] INFO: ℹ️ ✓ Successfully submitted Wrapper for sanity_loop_iter_optimization_0 - job_url: https://prover.certora.com/output/4881420/07da0c5975114e5dbfcea682fdde669c
+[12:59:04] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/07da0c5975114e5dbfcea682fdde669c
+[12:59:55] [T140362200453248] [CloudRunner] INFO: ℹ️ Job completed successfully: https://prover.certora.com/output/4881420/c79004c88ef140d4a944af58cd64fda2
+[12:59:55] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Job completed successfully in 51.3s, parsing results...
+[12:59:56] [T140362200453248] [CloudRunner] INFO: ℹ️ Parsed 52 rule results from 52 checks in job https://prover.certora.com/output/4881420/c79004c88ef140d4a944af58cd64fda2
+[12:59:57] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Sanity analysis: 17/17 methods passed
+[13:00:07] [T140362200453248] [CloudRunner] INFO: ℹ️ Job completed successfully: https://prover.certora.com/output/4881420/07da0c5975114e5dbfcea682fdde669c
+[13:00:07] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Job completed successfully in 63.0s, parsing results...
+[13:00:08] [T140362200453248] [CloudRunner] INFO: ℹ️ Parsed 52 rule results from 52 checks in job https://prover.certora.com/output/4881420/07da0c5975114e5dbfcea682fdde669c
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Sanity analysis: 17/17 methods passed
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Found optimal solution with loop_iter=3. All lower loop_iter jobs have finished and sanity checks passed. Triggering early termination.
+[13:00:08] [T140362200453248] [CloudRunner] INFO: ℹ️ Early termination triggered. Cancelling 1 remaining jobs.
+[13:00:08] [T140362200453248] [CloudRunner] INFO: ℹ️ ✅ Completed 2/3 jobs successfully
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Parallel testing completed (loop_iter_optimization): 2/2 configurations succeeded
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Found optimal loop_iter = 3 (tested 2/2 successful)
+[13:00:08] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config Wrapper.conf with properties: ['loop_iter', 'optimistic_loop']
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Applied loop_iter=3 to main config
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Stage 1 completed: optimal loop_iter = 3
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Stage 2: Detecting hashing bounds with loop_iter=3
+[13:00:08] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Detecting hashing bounds
+[13:00:08] [T140362200453248] [ConfigManager] INFO: ℹ️ Created config copy Wrapper_bound_detection.conf with args: {'hashingBoundDetection': 'true'}
+[13:00:08] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config Wrapper_bound_detection.conf with properties: ['global_timeout']
+[13:00:08] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud prover request for hashing_bound_detection (cache_key: 34abf5c00750d71f...)
+[13:00:08] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_bound_detection.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --msg Wrapper: Wrapper_bound_detection
+[13:00:12] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 4.2s - https://prover.certora.com/output/4881420/eb8ac337db644064b4f4d649b46698b6
+[13:00:12] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/eb8ac337db644064b4f4d649b46698b6
+[13:01:44] [T140362200453248] [CloudRunner] INFO: ℹ️ Job completed successfully: https://prover.certora.com/output/4881420/eb8ac337db644064b4f4d649b46698b6
+[13:01:44] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Job completed successfully in 91.7s, parsing results...
+[13:01:45] [T140362200453248] [CloudRunner] INFO: ℹ️ Parsed 69 rule results from 69 checks in job https://prover.certora.com/output/4881420/eb8ac337db644064b4f4d649b46698b6
+[13:01:46] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Hashing bound detection analysis:
+  Methods with hashing: 0
+  Successful bound detections: 0
+[13:01:46] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] No hashing bounds detected - will use predefined bound
+[13:01:46] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] No specific hashing bounds detected
+[13:01:46] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config Wrapper.conf with properties: ['hashing_length_bound', 'optimistic_hashing']
+[13:01:46] [T140362200453248] [Sanity] INFO: ℹ️ [Wrapper] Two-stage sanity optimization completed in 168.3s - loop_iter=3, hashing_bound=1024
+[13:01:46] [T140362200453248] [Autosetup] INFO: ℹ️ ✅ Sanity optimization completed for Wrapper
+[13:01:46] [T140362200453248] [ConfigManager] INFO: ℹ️ Created config copy Wrapper_test_run.conf with args: {'verifyTACDumps': '', 'testMode': '', 'checkRuleDigest': '', 'callTraceHardFail': 'on'}
+[13:01:46] [T140362200453248] [Autosetup] INFO: ℹ️ Computed import for warmup-Wrapper.spec: import "../../certora/specs/sanity-Wrapper.spec";
+[13:01:46] [T140362200453248] [Autosetup] INFO: ℹ️ Injected summaries import into warmup-Wrapper.spec
+[13:01:46] [T140362200453248] [ConfigManager] INFO: ℹ️ Created config copy Wrapper_warmup.conf with args: {}
+[13:01:46] [T140362200453248] [ConfigManager] INFO: ℹ️ Updated config to use spec: warmup-Wrapper.spec
+[13:01:46] [T140362200453248] [CloudRunner] INFO: ℹ️ 🚀 Submitting and processing 1 verification jobs...
+[13:01:46] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submission for Sanity Warmup - warmup (cache_key: 4a2094f22d38d74f...)
+[13:01:46] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_warmup.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --msg Wrapper: Wrapper_warmup
+[13:01:50] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 4.6s - https://prover.certora.com/output/4881420/f899393735824b90ad23871ed70bb4b5
+[13:01:50] [T140362200453248] [CloudRunner] INFO: ℹ️ ✓ Successfully submitted Wrapper for Sanity Warmup - warmup - job_url: https://prover.certora.com/output/4881420/f899393735824b90ad23871ed70bb4b5
+[13:01:50] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/f899393735824b90ad23871ed70bb4b5
+[13:02:42] [T140362200453248] [CloudRunner] INFO: ℹ️ Job completed successfully: https://prover.certora.com/output/4881420/f899393735824b90ad23871ed70bb4b5
+[13:02:42] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Job completed successfully in 51.5s, parsing results...
+[13:02:43] [T140362200453248] [CloudRunner] INFO: ℹ️ Parsed 1 rule results from 1 checks in job https://prover.certora.com/output/4881420/f899393735824b90ad23871ed70bb4b5
+[13:02:44] [T140362200453248] [CloudRunner] INFO: ℹ️ ✅ Completed 1/1 jobs successfully
+[13:02:44] [T140362200453248] [Autosetup] INFO: ℹ️ ✓ Completed: Sanity Warmup - warmup for f899393735824b90ad23871ed70bb4b5
+[13:02:44] [T140362200453248] [Autosetup] INFO: ℹ️ 📎 Job URL: https://prover.certora.com/output/4881420/f899393735824b90ad23871ed70bb4b5
+[13:02:44] [T140362200453248] [Autosetup] INFO: ℹ️ ✅ Sanity job completed
+[13:02:44] [T140362200453248] INFO: ℹ️ Found 1 Solidity file(s) in the project (dependencies: no, scripts/tests: no)
+[13:02:44] [T140362200453248] [Autosetup] INFO: ℹ️ AutosetupResult saved to .certora_internal/autosetup_result.json
+Autosetup complete. Result saved to: .certora_internal/autosetup_result.json
+[13:02:44] [T140362200453248] [ConfRunner] INFO: ℹ️ === VERIFICATION PHASE ===
+[13:02:44] [T140362200453248] [ConfRunner] INFO: ℹ️ 📝 Adding 1 test run job(s) to verification phase
+[13:02:44] [T140362200453248] [ConfRunner] INFO: ℹ️ 🔍 Created 1 job specifications
+[13:02:44] [T140362200453248] [ConfRunner] INFO: ℹ️ 🚀 About to submit and wait for 1 jobs...
+[13:02:44] [T140362200453248] [CloudRunner] INFO: ℹ️ 🚀 Starting queue-based processing with 1 initial jobs...
+[13:02:44] [T140362200453248] [ConfRunner] INFO: ℹ️ 🔧 Running typechecker fixes for Wrapper Sanity Test Run - Wrapper: Wrapper_test_run.conf
+[13:02:44] [T140362200453248] [TypecheckerLoop] INFO: ℹ️ Running typechecker (attempt 1/10) with command: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_test_run.conf --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --compilation_steps_only
+[13:02:47] [T140362200453248] [TypecheckerLoop] INFO: ℹ️ ✓ Typechecker passed after 0 rounds
+[13:02:47] [T140362200453248] [ConfRunner] INFO: ℹ️ ✓ Config OK for Wrapper Sanity Test Run - Wrapper: Wrapper_test_run.conf (no fixes needed)
+[13:02:47] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submission for Sanity Test Run - Wrapper (cache_key: 35c9dca7866db650...)
+[13:02:47] [T140362200453248] [CloudRunner] INFO: ℹ️ Executing: certoraRun /home/user/DSS-talk-FormalVerification_In_The_Age_Of_AI/experiments/autoprover/wrapper/.certora_internal/confs/Wrapper_test_run.conf --server production --group_id f49c5047-6866-47ad-a4c5-deee5c239976 --rule_sanity none --msg Wrapper: Wrapper_test_run
+[13:02:51] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Cloud job submitted successfully in 4.3s - https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db
+[13:02:51] [T140362200453248] [CloudRunner] INFO: ℹ️ ✓ Successfully submitted Wrapper for Sanity Test Run - Wrapper - job_url: https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db
+[13:02:51] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Waiting for job completion: https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db
+[13:03:52] [T140362200453248] [CloudRunner] INFO: ℹ️ Job completed successfully: https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db
+[13:03:53] [T140362200453248] [CloudRunner] INFO: ℹ️ [Wrapper] Job completed successfully in 61.4s, parsing results...
+[13:03:53] [T140362200453248] [CloudRunner] INFO: ℹ️ Parsed 52 rule results from 52 checks in job https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db
+[13:03:54] [T140362200453248] [CloudRunner] INFO: ℹ️ ✅ Completed 1/1 jobs successfully (1 initial + 0 generated)
+[13:03:54] [T140362200453248] [ConfRunner] INFO: ℹ️ ✅ Received 1 results from prover runner
+[13:03:54] [T140362200453248] [Autosetup] INFO: ℹ️ === GENERATING COMPREHENSIVE REPORTS FOR ALL COMPLETED JOBS ===
+[13:03:54] [T140362200453248] [Autosetup] INFO: ℹ️ ✅ Comprehensive report complete - check .certora_internal/orchestrator_comprehensive_report.md
+[13:03:54] [T140362200453248] [Autosetup] INFO: ℹ️ Individual reports generated for each configuration
+[13:03:54] [T140362200453248] [Autosetup] INFO: ℹ️ === GENERATING SAFECASTS SUMMARY REPORT ===
+[13:03:54] [T140362200453248] [Autosetup] WARNING: ⚠️ No SafeCasts results found - skipping SafeCasts report
+[13:03:54] [T140362200453248] [Autosetup] INFO: ℹ️ === GENERATING UNCHECKEDOVERFLOWS SUMMARY REPORT ===
+[13:03:54] [T140362200453248] [Autosetup] WARNING: ⚠️ No UncheckedOverflows results found - skipping UncheckedOverflows report
+[13:03:54] [T140362200453248] [Autosetup] INFO: ℹ️ === GENERATING SANITY SUMMARY TABLE ===
+[13:03:55] [T140362200453248] [Autosetup] INFO: ℹ️ Setup summary table written to .CertoraProverLiteReports/20261214_125657
+[13:03:55] [T140362200453248] [ConfRunner] INFO: ℹ️ === GENERATING JSON RESULT ===
+[13:03:55] [T140362200453248] [ConfRunner] INFO: ℹ️ 📄 JSON test results saved to: .certora_internal/orchestrator_results.json

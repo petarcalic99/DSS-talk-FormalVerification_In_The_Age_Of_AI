@@ -1,0 +1,1196 @@
+{
+ "job_id": "https://prover.certora.com/output/4881420/37490660ef98409fbcc4a8e0774e0d6f",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 12
+   },
+   "leaves": []
+  },
+  "sandwichFromNoSharesRedeem_Deposit_Redeem": {
+   "counts": {
+    "TIMEOUT": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "TIMEOUT",
+     "assert": "sandwichFromNoSharesRedeem_Deposit_Redeem"
+    }
+   ]
+  },
+  "sandwichFromNoSharesRedeem_Deposit_Unwrap": {
+   "counts": {
+    "ERROR": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "ERROR",
+     "assert": "sandwichFromNoSharesRedeem_Deposit_Unwrap"
+    }
+   ]
+  },
+  "sandwichFromNoSharesRedeem_Donate_Redeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "sandwichFromNoSharesRedeem_Donate_Unwrap": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "sandwichFromNoSharesRedeem_Wrap_Redeem": {
+   "counts": {
+    "TIMEOUT": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "TIMEOUT",
+     "assert": "sandwichFromNoSharesRedeem_Wrap_Redeem"
+    }
+   ]
+  },
+  "sandwichFromNoSharesRedeem_Wrap_Unwrap": {
+   "counts": {
+    "ERROR": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "ERROR",
+     "assert": "sandwichFromNoSharesRedeem_Wrap_Unwrap"
+    }
+   ]
+  },
+  "sandwichFromNoSharesUnwrap_Deposit_Redeem": {
+   "counts": {
+    "ERROR": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "ERROR",
+     "assert": "sandwichFromNoSharesUnwrap_Deposit_Redeem"
+    }
+   ]
+  },
+  "sandwichFromNoSharesUnwrap_Deposit_Unwrap": {
+   "counts": {
+    "TIMEOUT": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "TIMEOUT",
+     "assert": "sandwichFromNoSharesUnwrap_Deposit_Unwrap"
+    }
+   ]
+  },
+  "sandwichFromNoSharesUnwrap_Donate_Redeem": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "sandwichFromNoSharesUnwrap_Donate_Unwrap": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "sandwichFromNoSharesUnwrap_Wrap_Redeem": {
+   "counts": {
+    "ERROR": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "ERROR",
+     "assert": "sandwichFromNoSharesUnwrap_Wrap_Redeem"
+    }
+   ]
+  },
+  "sandwichFromNoSharesUnwrap_Wrap_Unwrap": {
+   "counts": {
+    "ERROR": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "ERROR",
+     "assert": "sandwichFromNoSharesUnwrap_Wrap_Unwrap"
+    }
+   ]
+  }
+ },
+ "counterexamples": [],
+ "report": {
+  "job_url": "https://prover.certora.com/output/4881420/37490660ef98409fbcc4a8e0774e0d6f",
+  "duration": 1805.403,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": []
+  },
+  "rules": {
+   "timeout": [
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Deposit_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Deposit_Redeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem_Deposit_Redeem",
+     "status": "TIMEOUT",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1237,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 606
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Deposit_Redeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Wrap_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Wrap_Redeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem_Wrap_Redeem",
+     "status": "TIMEOUT",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1267,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 584
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Wrap_Redeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Deposit_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Deposit_Unwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap_Deposit_Unwrap",
+     "status": "TIMEOUT",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1567,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 529
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Deposit_Unwrap"
+     ]
+    }
+   ],
+   "error": [
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Deposit_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Deposit_Unwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem_Deposit_Unwrap",
+     "status": "ERROR",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 595
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "error",
+       "message": "Rule sandwichFromNoSharesRedeem_Deposit_Unwrap did not run: BlockingCoroutine was cancelled"
+      }
+     ],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Deposit_Unwrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Wrap_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Wrap_Unwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem_Wrap_Unwrap",
+     "status": "ERROR",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 573
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "error",
+       "message": "Rule sandwichFromNoSharesRedeem_Wrap_Unwrap did not run: BlockingCoroutine was cancelled"
+      }
+     ],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Wrap_Unwrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Deposit_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Deposit_Redeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap_Deposit_Redeem",
+     "status": "ERROR",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 540
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "error",
+       "message": "Rule sandwichFromNoSharesUnwrap_Deposit_Redeem did not run: BlockingCoroutine was cancelled"
+      }
+     ],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Deposit_Redeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Wrap_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Wrap_Redeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap_Wrap_Redeem",
+     "status": "ERROR",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 518
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "error",
+       "message": "Rule sandwichFromNoSharesUnwrap_Wrap_Redeem timed-out"
+      }
+     ],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Wrap_Redeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Wrap_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Wrap_Unwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap_Wrap_Unwrap",
+     "status": "ERROR",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 507
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "error",
+       "message": "Rule sandwichFromNoSharesUnwrap_Wrap_Unwrap did not run: BlockingCoroutine was cancelled"
+      }
+     ],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Wrap_Unwrap"
+     ]
+    }
+   ],
+   "violated": [],
+   "verified": [
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewWrap(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewWrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 27
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewWrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewRedeem(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewRedeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 30
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewRedeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-tBalance(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "tBalance(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 25
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "tBalance(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-SCALE()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "SCALE()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 23
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "SCALE()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-virtualShares()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "virtualShares()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "virtualShares()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewUnwrap(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewUnwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewUnwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-rate()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rate()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 10
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "rate()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalVaultShares()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalVaultShares()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 24
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalVaultShares()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 9
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewDeposit(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewDeposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 29
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewDeposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-assetBalance(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "assetBalance(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 26
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "assetBalance(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 8
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Donate_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Donate_Redeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem_Donate_Redeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 628
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Donate_Redeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Donate_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Donate_Redeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 628
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Donate_Redeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Donate_Redeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule sandwichFromNoShar...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 628
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Donate_Redeem",
+      "rule_not_vacuous",
+      "sanity check for rule sandwichFromNoShar..."
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Donate_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Donate_Unwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem_Donate_Unwrap",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 617
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Donate_Unwrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Donate_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Donate_Unwrap-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 31,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 617
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Donate_Unwrap",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Donate_Unwrap",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule sandwichFromNoShar...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 40,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 617
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Donate_Unwrap",
+      "rule_not_vacuous",
+      "sanity check for rule sandwichFromNoShar..."
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Donate_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Donate_Redeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap_Donate_Redeem",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 562
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Donate_Redeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Donate_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Donate_Redeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 32,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 562
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Donate_Redeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Donate_Redeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule sandwichFromNoShar...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 13,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 562
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Donate_Redeem",
+      "rule_not_vacuous",
+      "sanity check for rule sandwichFromNoShar..."
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 24,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 551
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Donate_Unwrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Donate_Unwrap-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 30,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 551
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule sandwichFromNoShar...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 38,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 14,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 551
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Donate_Unwrap",
+      "rule_not_vacuous",
+      "sanity check for rule sandwichFromNoShar..."
+     ]
+    }
+   ],
+   "other": [
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Deposit_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Deposit_Unwrap-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "RUNNING",
+     "node_type": "SANITY",
+     "ui_id": 34,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 595
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Deposit_Unwrap",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesRedeem_Wrap_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem_Wrap_Unwrap-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "RUNNING",
+     "node_type": "SANITY",
+     "ui_id": 26,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 573
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem_Wrap_Unwrap",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Deposit_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Deposit_Redeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "RUNNING",
+     "node_type": "SANITY",
+     "ui_id": 35,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 540
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Deposit_Redeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Wrap_Redeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Wrap_Redeem-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "RUNNING",
+     "node_type": "SANITY",
+     "ui_id": 29,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 518
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Wrap_Redeem",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap_Wrap_Unwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap_Wrap_Unwrap-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "RUNNING",
+     "node_type": "SANITY",
+     "ui_id": 37,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 507
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap_Wrap_Unwrap",
+      "rule_not_vacuous"
+     ]
+    }
+   ]
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file share-accounting.spec:173:5: unwrap is called with `@withrevert`, it's return values [out] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/share-accounting.spec",
+      "start": {
+       "line": 173,
+       "col": 5
+      },
+      "end": {
+       "line": 173,
+       "col": 43
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "14/12/2026-13:59:03:121"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file share-accounting.spec:188:5: unwrap is called with `@withrevert`, it's return values [out] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/share-accounting.spec",
+      "start": {
+       "line": 188,
+       "col": 5
+      },
+      "end": {
+       "line": 188,
+       "col": 43
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "14/12/2026-13:59:03:128"
+    }
+   ],
+   "Out of Resources": [
+    {
+     "type": "Out of Resources",
+     "message": "Reached global timeout. Hard stopping. If you have tried to verify multiple rules and the Prover did not finish the computation for some of them, we suggest to run the Prover for the individual unfinished rules separately.",
+     "severity": "ERROR",
+     "jumpToDefinition": null,
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/user-guide/out-of-resources/timeout.html#timeout-prevention",
+     "timeStamp": "14/12/2026-14:29:02:429"
+    }
+   ],
+   "General": [
+    {
+     "type": "General",
+     "message": "An internal Prover error occurred, please contact support, and see low-level crash details below:",
+     "severity": "ERROR",
+     "jumpToDefinition": null,
+     "hint": "BlockingCoroutine was cancelled",
+     "url": "https://docs.certora.com/en/latest/",
+     "timeStamp": "14/12/2026-14:29:02:503"
+    }
+   ]
+  }
+ }
+}

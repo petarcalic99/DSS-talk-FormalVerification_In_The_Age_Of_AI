@@ -1,0 +1,108 @@
+{
+  "unit": "token-ledgers",
+  "spec": "certora/specs/token-ledgers.spec",
+  "status": "ACCEPTED",
+  "closing_note": "ACCEPTED by the judge in round 1 on full run 1 (c47cd88c...).",
+  "invariants_required": [],
+  "property_rules": {
+    "transfer_conserves_ttokens": {
+      "rules": [
+        "transferConservesTTokenSum",
+        "selfTransferKeepsCallerBalance"
+      ],
+      "clauses": {
+        "1. transferTokens(to, t) leaves the sum of tBalance over all addresses unchanged": [
+          "transferConservesTTokenSum"
+        ],
+        "2. in particular a self-transfer (to == msg.sender) leaves the caller's balance unchanged": [
+          "selfTransferKeepsCallerBalance"
+        ]
+      }
+    },
+    "transfer_moves_exactly_from_caller_to_recipient": {
+      "rules": [
+        "transferMovesExactly"
+      ]
+    },
+    "only_owner_can_debit_ttokens": {
+      "rules": [
+        "onlyOwnerCanDebitTTokens",
+        "wrapperTBalanceDecreasesOnlyWithShareBurn"
+      ],
+      "clauses": {
+        "1. For every external method and every address u != address(this), tBalance[u] decreases only when msg.sender == u": [
+          "onlyOwnerCanDebitTTokens"
+        ],
+        "2. the wrapper's own tBalance decreases only in unwrap or redeem": [
+          "wrapperTBalanceDecreasesOnlyWithShareBurn"
+        ],
+        "3. and only together with a burn of the caller's shares": [
+          "wrapperTBalanceDecreasesOnlyWithShareBurn"
+        ]
+      }
+    },
+    "only_owner_can_debit_assets": {
+      "rules": [
+        "assetDebitOnlyBySelfViaDeposit",
+        "assetCreditOnlyToSelfViaRedeem"
+      ],
+      "clauses": {
+        "1. assetBalance[u] decreases only when msg.sender == u (via deposit)": [
+          "assetDebitOnlyBySelfViaDeposit"
+        ],
+        "2. and increases only when msg.sender == u (via redeem)": [
+          "assetCreditOnlyToSelfViaRedeem"
+        ],
+        "3. no call moves or credits another account's assets": [
+          "assetDebitOnlyBySelfViaDeposit",
+          "assetCreditOnlyToSelfViaRedeem"
+        ]
+      }
+    },
+    "ttoken_supply_changes_only_via_market": {
+      "rules": [
+        "tTokenSupplyChangesOnlyViaMarket",
+        "assetSupplyChangesOnlyViaMarket"
+      ],
+      "clauses": {
+        "1. The total tToken supply (sum of tBalance) ... change[s] only in deposit and redeem": [
+          "tTokenSupplyChangesOnlyViaMarket"
+        ],
+        "2. and total asset supply (sum of assetBalance) change[s] only in deposit and redeem": [
+          "assetSupplyChangesOnlyViaMarket"
+        ]
+      }
+    },
+    "market_conversion_never_favors_caller": {
+      "rules": [
+        "depositRoundsAgainstCaller",
+        "redeemRoundsAgainstCaller",
+        "marketNeverIncreasesCombinedValue"
+      ],
+      "clauses": {
+        "1. deposit(a) debits exactly a assets and adds at most a*1e18/rate tTokens to the backing": [
+          "depositRoundsAgainstCaller"
+        ],
+        "2. redeem pays at most (tTokens removed from the backing)*rate/1e18 assets": [
+          "redeemRoundsAgainstCaller"
+        ],
+        "3. Measured at the fixed rate, deposit and redeem never increase the combined asset value of the two ledgers": [
+          "marketNeverIncreasesCombinedValue"
+        ]
+      }
+    },
+    "transfer_cannot_be_blocked": {
+      "rules": [
+        "transferCannotBeBlocked"
+      ]
+    }
+  },
+  "skipped": {},
+  "last_full_run": {
+    "run": 1,
+    "parts": {
+      "p1": "https://prover.certora.com/output/4881420/c47cd88c0eb94126a3d9050944c81b14"
+    },
+    "result": "all 13 rules VERIFIED (rule_sanity basic), no expected-to-fail"
+  }
+}

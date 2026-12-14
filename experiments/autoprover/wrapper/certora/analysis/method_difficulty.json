@@ -1,0 +1,3 @@
+{"source_job":"https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db",
+ "result":"Every external method of Wrapper (and of the DummyERC20Impl mock autosetup added) passed the sanity rule in 2-3 s. No method is hard; no difficulty summaries were written.",
+ "selected":[]}

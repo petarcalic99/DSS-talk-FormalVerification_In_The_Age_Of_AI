@@ -1,0 +1,50 @@
+{
+  "component": {
+    "name": "Token ledgers",
+    "description": "Internal tToken and asset balances, with ERC-20 style tToken transfers and a fixed-rate market converting assets to tTokens and back."
+  },
+  "properties": [
+    {
+      "id": "transfer_conserves_ttokens",
+      "sort": "safety_property",
+      "description": "transferTokens(to, t) leaves the sum of tBalance over all addresses unchanged; in particular a self-transfer (to == msg.sender) leaves the caller's balance unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "transfer_moves_exactly_from_caller_to_recipient",
+      "sort": "safety_property",
+      "description": "A successful transferTokens(to, t) with to != msg.sender decreases tBalance[msg.sender] by exactly t, increases tBalance[to] by exactly t, and changes no other tBalance, assetBalance, balanceOf or totalSupply.",
+      "source": "added"
+    },
+    {
+      "id": "only_owner_can_debit_ttokens",
+      "sort": "safety_property",
+      "description": "For every external method and every address u != address(this), tBalance[u] decreases only when msg.sender == u; the wrapper's own tBalance decreases only in unwrap or redeem, and only together with a burn of the caller's shares.",
+      "source": "added"
+    },
+    {
+      "id": "only_owner_can_debit_assets",
+      "sort": "safety_property",
+      "description": "For every external method and every address u, assetBalance[u] decreases only when msg.sender == u (via deposit) and increases only when msg.sender == u (via redeem); no call moves or credits another account's assets.",
+      "source": "added"
+    },
+    {
+      "id": "ttoken_supply_changes_only_via_market",
+      "sort": "safety_property",
+      "description": "The total tToken supply (sum of tBalance) and total asset supply (sum of assetBalance) change only in deposit and redeem; transferTokens, wrap and unwrap leave both sums unchanged, so no method creates tTokens or assets out of nothing.",
+      "source": "added"
+    },
+    {
+      "id": "market_conversion_never_favors_caller",
+      "sort": "safety_property",
+      "description": "Every market conversion rounds against the caller: deposit(a) debits exactly a assets and adds at most a*1e18/rate tTokens to the backing; redeem pays at most (tTokens removed from the backing)*rate/1e18 assets. Measured at the fixed rate, deposit and redeem never increase the combined asset value of the two ledgers.",
+      "source": "added"
+    },
+    {
+      "id": "transfer_cannot_be_blocked",
+      "sort": "safety_property",
+      "description": "In every reachable state, transferTokens(to, t) by a caller with tBalance[msg.sender] >= t and msg.value == 0 does not revert (excluding only an overflow of tBalance[to]).",
+      "source": "added"
+    }
+  ]
+}

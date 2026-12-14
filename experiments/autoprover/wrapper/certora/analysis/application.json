@@ -1,0 +1,25 @@
+{
+  "application_type": "Vault (share wrapper)",
+  "description": "A wrapper that mints shares against a yield-bearing market token (tToken) and lets users enter and exit either with tTokens or with the underlying asset. The tToken ledger, the asset ledger and a fixed-rate market are internal to the contract.",
+  "explicit_contracts": [
+    {"name": "Wrapper", "solidity_identifier": "Wrapper", "path": "src/Wrapper.sol", "sort": "singleton",
+     "role": "Holds tTokens as backing and issues proportional shares.",
+     "components": [
+       {"name": "Share accounting",
+        "description": "Prices shares against the backing and mints/burns them when users wrap, unwrap, deposit or redeem.",
+        "entry_points": ["wrap(uint256)", "unwrap(uint256)", "deposit(uint256)", "redeem(uint256)", "previewWrap(uint256)", "previewUnwrap(uint256)", "previewDeposit(uint256)", "previewRedeem(uint256)", "totalVaultShares()"],
+        "state": ["totalSupply", "balanceOf", "tBalance[address(this)]"],
+        "requirements": ["The implementation must give each depositor shares proportional to what they contribute.", "The implementation must never pay out more backing than the shares redeemed are worth.", "The implementation must let any share holder exit."],
+        "interactions": ["Token ledgers"]},
+       {"name": "Token ledgers",
+        "description": "Internal tToken and asset balances, with ERC-20 style tToken transfers and a fixed-rate market converting assets to tTokens and back.",
+        "entry_points": ["transferTokens(address,uint256)", "deposit(uint256)", "redeem(uint256)"],
+        "state": ["tBalance", "assetBalance", "rate"],
+        "requirements": ["The implementation must move tTokens only from the caller.", "The implementation must conserve tTokens in transfers."],
+        "interactions": ["Share accounting"]}
+     ]}
+  ],
+  "external_actors": [
+    {"name": "Deployer", "role": "Sets virtualShares and rate at construction.", "assumptions": ["Chooses rate > 0 and virtualShares >= 1."]}
+  ]
+}

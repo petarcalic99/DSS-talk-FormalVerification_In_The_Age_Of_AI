@@ -1,0 +1,1409 @@
+{
+ "job_id": "https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "sanity": {
+   "counts": {
+    "VERIFIED": 17
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [],
+ "report": {
+  "job_url": "https://prover.certora.com/output/4881420/12534c845c1a4bb08d11c50260b903db",
+  "duration": 17.79,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": []
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [],
+   "verified": [
+    {
+     "rule_name": "sanity",
+     "method_name": null,
+     "rule_id": "sanity",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 6
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "sanity-transferTokens(address,uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "transferTokens(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 2,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "transferTokens(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "sanity-transferTokens(address,uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 50,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "transferTokens(address,uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 65,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "transferTokens(address,uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "totalSupply()",
+     "rule_id": "sanity-totalSupply()",
+     "contract_name": "Wrapper",
+     "method_only": "totalSupply()",
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 3,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 19
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "totalSupply()",
+     "rule_id": "sanity-totalSupply()-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "totalSupply()",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "totalSupply()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "totalSupply()",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "totalSupply()",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 58,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "totalSupply()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "SCALE()",
+     "rule_id": "sanity-SCALE()",
+     "contract_name": "Wrapper",
+     "method_only": "SCALE()",
+     "assert_message": "SCALE()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 4,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "SCALE()"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "SCALE()",
+     "rule_id": "sanity-SCALE()-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "SCALE()",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "SCALE()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "SCALE()",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "SCALE()",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 54,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "SCALE()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "virtualShares()",
+     "rule_id": "sanity-virtualShares()",
+     "contract_name": "Wrapper",
+     "method_only": "virtualShares()",
+     "assert_message": "virtualShares()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 5,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 14
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "virtualShares()"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "virtualShares()",
+     "rule_id": "sanity-virtualShares()-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "virtualShares()",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 37,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "virtualShares()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "virtualShares()",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "virtualShares()",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 55,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "virtualShares()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "totalVaultShares()",
+     "rule_id": "sanity-totalVaultShares()",
+     "contract_name": "Wrapper",
+     "method_only": "totalVaultShares()",
+     "assert_message": "totalVaultShares()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 6,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 34
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "totalVaultShares()"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "totalVaultShares()",
+     "rule_id": "sanity-totalVaultShares()-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "totalVaultShares()",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 35,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "totalVaultShares()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "totalVaultShares()",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "totalVaultShares()",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 53,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "totalVaultShares()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "rate()",
+     "rule_id": "sanity-rate()",
+     "contract_name": "Wrapper",
+     "method_only": "rate()",
+     "assert_message": "rate()",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 7,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 16
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "rate()"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "rate()",
+     "rule_id": "sanity-rate()-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "rate()",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 40,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "rate()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "rate()",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "rate()",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 51,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "rate()",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewWrap(uint256)",
+     "rule_id": "sanity-previewWrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "previewWrap(uint256)",
+     "assert_message": "previewWrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 8,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 39
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewWrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewWrap(uint256)",
+     "rule_id": "sanity-previewWrap(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "previewWrap(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 48,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewWrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewWrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "previewWrap(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 57,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewWrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewDeposit(uint256)",
+     "rule_id": "sanity-previewDeposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "previewDeposit(uint256)",
+     "assert_message": "previewDeposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 9,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 48
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewDeposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewDeposit(uint256)",
+     "rule_id": "sanity-previewDeposit(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "previewDeposit(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 34,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewDeposit(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewDeposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "previewDeposit(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 52,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewDeposit(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "wrap(uint256)",
+     "rule_id": "sanity-wrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "wrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 10,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 57
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "wrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "wrap(uint256)",
+     "rule_id": "sanity-wrap(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "wrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 67,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "wrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "sanity-unwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "unwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 11,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "unwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "sanity-unwrap(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "unwrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 59,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "unwrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "redeem(uint256)",
+     "rule_id": "sanity-redeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "redeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 12,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 90
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "redeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "redeem(uint256)",
+     "rule_id": "sanity-redeem(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 49,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "redeem(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 68,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "redeem(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "deposit(uint256)",
+     "rule_id": "sanity-deposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "deposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 13,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 81
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "deposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "deposit(uint256)",
+     "rule_id": "sanity-deposit(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "deposit(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 64,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "deposit(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewUnwrap(uint256)",
+     "rule_id": "sanity-previewUnwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "previewUnwrap(uint256)",
+     "assert_message": "previewUnwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 14,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 44
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewUnwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewUnwrap(uint256)",
+     "rule_id": "sanity-previewUnwrap(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "previewUnwrap(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 44,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewUnwrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewUnwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "previewUnwrap(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 60,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewUnwrap(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewRedeem(uint256)",
+     "rule_id": "sanity-previewRedeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "previewRedeem(uint256)",
+     "assert_message": "previewRedeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 15,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 52
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewRedeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewRedeem(uint256)",
+     "rule_id": "sanity-previewRedeem(uint256)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "previewRedeem(uint256)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 47,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewRedeem(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "previewRedeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "previewRedeem(uint256)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 63,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "previewRedeem(uint256)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "tBalance(address)",
+     "rule_id": "sanity-tBalance(address)",
+     "contract_name": "Wrapper",
+     "method_only": "tBalance(address)",
+     "assert_message": "tBalance(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 16,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 23
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "tBalance(address)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "tBalance(address)",
+     "rule_id": "sanity-tBalance(address)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "tBalance(address)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 31,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "tBalance(address)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "tBalance(address)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "tBalance(address)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 61,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "tBalance(address)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "assetBalance(address)",
+     "rule_id": "sanity-assetBalance(address)",
+     "contract_name": "Wrapper",
+     "method_only": "assetBalance(address)",
+     "assert_message": "assetBalance(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 17,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 26
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "assetBalance(address)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "assetBalance(address)",
+     "rule_id": "sanity-assetBalance(address)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "assetBalance(address)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 33,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "assetBalance(address)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "assetBalance(address)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "assetBalance(address)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 56,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "assetBalance(address)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "balanceOf(address)",
+     "rule_id": "sanity-balanceOf(address)",
+     "contract_name": "Wrapper",
+     "method_only": "balanceOf(address)",
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 18,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 20
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "balanceOf(address)",
+     "rule_id": "sanity-balanceOf(address)-Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "contract_name": "Wrapper",
+     "method_only": "balanceOf(address)",
+     "assert_message": "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+     "status": "VERIFIED",
+     "node_type": "ASSERT_SUBRULE_AUTO_GEN",
+     "ui_id": 66,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "balanceOf(address)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)"
+     ]
+    },
+    {
+     "rule_name": "sanity",
+     "method_name": "balanceOf(address)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "balanceOf(address)",
+     "assert_message": "sanity check failed",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 69,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/sanity-Wrapper.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sanity",
+      "balanceOf(address)",
+      "Satisfy_sanity_check_failed_(sanityWrapper_spec_11_5)",
+      "sanity check failed"
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "General": [
+    {
+     "type": "General",
+     "message": "The following flags have been enabled: verifyTACDumps, testMode, checkRuleDigest. These flags may negatively affect performance",
+     "severity": "WARNING",
+     "jumpToDefinition": null,
+     "hint": "These flags are typically only used during the project setup phase. Consider disabling these flags in production, or when running performance-intensive rules.",
+     "url": "https://docs.certora.com/en/latest/",
+     "timeStamp": "14/12/2026-13:03:35:527"
+    }
+   ]
+  }
+ }
+}

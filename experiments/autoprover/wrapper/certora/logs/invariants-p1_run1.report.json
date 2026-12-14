@@ -1,0 +1,4637 @@
+{
+ "job_id": "https://prover.certora.com/output/4881420/17fd4eabbc7e4c92a6a9ce6d0a871f4a",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "balanceAtMostTotalSupply": {
+   "counts": {
+    "VERIFIED": 6
+   },
+   "leaves": []
+  },
+  "deploymentParametersSane": {
+   "counts": {
+    "VERIFIED": 5,
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": "Induction base: After the constructor",
+     "status": "VIOLATED",
+     "assert": "assert weak invariant in post-state"
+    }
+   ]
+  },
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 4
+   },
+   "leaves": []
+  },
+  "shareBalanceMirror": {
+   "counts": {
+    "VERIFIED": 6
+   },
+   "leaves": []
+  },
+  "totalSupplyEqualsSumOfBalances": {
+   "counts": {
+    "VERIFIED": 5,
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": "Induction base: After the constructor",
+     "status": "VIOLATED",
+     "assert": "assert weak invariant in post-state"
+    }
+   ]
+  },
+  "wrapperHoldsNoOwnShares": {
+   "counts": {
+    "VERIFIED": 6
+   },
+   "leaves": []
+  }
+ },
+ "counterexamples": [
+  {
+   "rule": "deploymentParametersSane",
+   "method": "Induction base: After the constructor",
+   "output_file": "rule_output_19.json",
+   "counterexample": "<counterexample><assert>assert weak invariant in post-state</assert><source>src/Wrapper.sol:28</source><message>deploymentParametersSane()</message><child><message>rule parameters setup</message></child><child><message>Reset storage of main contract to 0</message></child><child><message>Init state axioms</message><child><message>forall address a. balanceGhost[a] == 0 \u21aa 'true'</message></child></child><child><message>Preserved block start</message><child><message>require currentContract.rate > 0</message></child><child><message>require currentContract.virtualShares >= 1</message></child></child><child><message>Wrapper.constructor(initEnv, initCalldata)</message><child><message>Wrapper.constructor(_virtualShares='...', _rate='...')</message><child><message>sender: '0xffffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe35'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe35'</message></child></child><child><message>Store at Wrapper.[raw storage address] 'Wrapper' \u21aa '0'</message></child><child><message>Store at Wrapper.[raw storage address] 'Wrapper' \u21aa '4561'</message></child><child><message>Return</message></child></child></child><child><message>assert weak invariant in post-state</message><child><message>Wrapper.rate() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '4561'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() > 0 ? Wrapper.virtualShares() >= 1 : false \u21aa 'false'</message><child><message>Wrapper.rate() > 0 \u21aa 'false'</message></child><child><message>Wrapper.virtualShares() >= 1</message></child><child><message>false</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "totalSupplyEqualsSumOfBalances",
+   "method": "Induction base: After the constructor",
+   "output_file": "rule_output_20.json",
+   "counterexample": "<counterexample><assert>assert weak invariant in post-state</assert><source>src/Wrapper.sol:28</source><message>totalSupplyEqualsSumOfBalances()</message><child><message>rule parameters setup</message></child><child><message>Reset storage of main contract to 0</message></child><child><message>Init state axioms</message><child><message>forall address a. balanceGhost[a] == 0 \u21aa 'true'</message></child></child><child><message>Wrapper.constructor(initEnv, initCalldata)</message><child><message>Wrapper.constructor(_virtualShares='...', _rate='...')</message><child><message>sender: '0xffffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe35'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe35'</message></child></child><child><message>Store at Wrapper.[raw storage address] 'Wrapper' \u21aa '0'</message></child><child><message>Store at Wrapper.[raw storage address] 'Wrapper' \u21aa '4561'</message></child><child><message>Return</message></child></child></child><child><message>assert weak invariant in post-state</message><child><message>Wrapper.totalSupply() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '4561'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Sum of balanceGhost['*'] \u21aa '1'</message></child><child><message>to_mathint(Wrapper.totalSupply()) == (sum address a. balanceGhost[a]) \u21aa 'false'</message><child><message>to_mathint(Wrapper.totalSupply()) \u21aa '0'</message></child><child><message>sum address a. balanceGhost[a] \u21aa '1'</message></child></child></child></counterexample>"
+  }
+ ],
+ "report": {
+  "job_url": "https://prover.certora.com/output/4881420/17fd4eabbc7e4c92a6a9ce6d0a871f4a",
+  "duration": 25.276,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": []
+  },
+  "rules": {
+   "timeout": [],
+   "error": [],
+   "violated": [
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": null,
+     "rule_id": "deploymentParametersSane",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "deploymentParametersSane",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "deploymentParametersSane-Induction base: After the constructor",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "Induction base: After the constructor",
+     "status": "VIOLATED",
+     "node_type": "INVARIANT_SUBCHECK",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction base: After the constructor"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 111,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction base: After the constructor",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": null,
+     "rule_id": "totalSupplyEqualsSumOfBalances",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupplyEqualsSumOfBalances",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Induction base: After the constructor",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "Induction base: After the constructor",
+     "status": "VIOLATED",
+     "node_type": "INVARIANT_SUBCHECK",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction base: After the constructor"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 112,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction base: After the constructor",
+      "assert weak invariant in post-state"
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": null,
+     "rule_id": "balanceAtMostTotalSupply",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceAtMostTotalSupply",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "balanceAtMostTotalSupply-Induction base: After the constructor",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "Induction base: After the constructor",
+     "status": "VERIFIED",
+     "node_type": "INVARIANT_SUBCHECK",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction base: After the constructor"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "balanceAtMostTotalSupply-Induction base: After the constructor-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 37,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction base: After the constructor",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "sanity check for rule Induction base: Af...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 119,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction base: After the constructor",
+      "rule_not_vacuous",
+      "sanity check for rule Induction base: Af..."
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "balanceAtMostTotalSupply-Induction base: After the constructor-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_37.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction base: After the constructor",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 127,
+     "output_files": [
+      "rule_output_37.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction base: After the constructor",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": null,
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "Using general requirements",
+     "status": "VERIFIED",
+     "node_type": "INDUCTION_STEPS",
+     "ui_id": 21,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-transferTokens(address,uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "transferTokens(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 39,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-transferTokens(address,uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 83,
+     "output_files": [
+      "rule_output_34.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 135,
+     "output_files": [
+      "rule_output_34.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-transferTokens(address,uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 92,
+     "output_files": [
+      "rule_output_65.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 143,
+     "output_files": [
+      "rule_output_65.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "wrap(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-wrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "wrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 49,
+     "output_files": [
+      "rule_output_39.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 57
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "wrap(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-wrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 97,
+     "output_files": [
+      "rule_output_76.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 154,
+     "output_files": [
+      "rule_output_76.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "wrap(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-wrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 103,
+     "output_files": [
+      "rule_output_68.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 146,
+     "output_files": [
+      "rule_output_68.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-unwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "unwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 56,
+     "output_files": [
+      "rule_output_52.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-unwrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 105,
+     "output_files": [
+      "rule_output_87.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 165,
+     "output_files": [
+      "rule_output_87.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-unwrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 106,
+     "output_files": [
+      "rule_output_71.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 149,
+     "output_files": [
+      "rule_output_71.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "redeem(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-redeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "redeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 63,
+     "output_files": [
+      "rule_output_53.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 90
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "redeem(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-redeem(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 107,
+     "output_files": [
+      "rule_output_88.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 166,
+     "output_files": [
+      "rule_output_88.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "redeem(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-redeem(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 108,
+     "output_files": [
+      "rule_output_77.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 155,
+     "output_files": [
+      "rule_output_77.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "deposit(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-deposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "deposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 72,
+     "output_files": [
+      "rule_output_54.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 81
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "deposit(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-deposit(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 109,
+     "output_files": [
+      "rule_output_90.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 168,
+     "output_files": [
+      "rule_output_90.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "deposit(uint256)",
+     "rule_id": "balanceAtMostTotalSupply-Using general requirements-deposit(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 110,
+     "output_files": [
+      "rule_output_86.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "balanceAtMostTotalSupply",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 164,
+     "output_files": [
+      "rule_output_86.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 53
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "balanceAtMostTotalSupply",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": null,
+     "rule_id": "deploymentParametersSane-Using general requirements",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "Using general requirements",
+     "status": "VERIFIED",
+     "node_type": "INDUCTION_STEPS",
+     "ui_id": 24,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 8,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-transferTokens(address,uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "transferTokens(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-transferTokens(address,uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 62,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 128,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-transferTokens(address,uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 67,
+     "output_files": [
+      "rule_output_59.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 138,
+     "output_files": [
+      "rule_output_59.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "wrap(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-wrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "wrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 31,
+     "output_files": [
+      "rule_output_46.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 57
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "wrap(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-wrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 71,
+     "output_files": [
+      "rule_output_70.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 148,
+     "output_files": [
+      "rule_output_70.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "wrap(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-wrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 76,
+     "output_files": [
+      "rule_output_61.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 139,
+     "output_files": [
+      "rule_output_61.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-unwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "unwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 47,
+     "output_files": [
+      "rule_output_49.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-unwrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 80,
+     "output_files": [
+      "rule_output_73.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 151,
+     "output_files": [
+      "rule_output_73.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-unwrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 87,
+     "output_files": [
+      "rule_output_83.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 161,
+     "output_files": [
+      "rule_output_83.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "redeem(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-redeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "redeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 53,
+     "output_files": [
+      "rule_output_47.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 90
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "redeem(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-redeem(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 89,
+     "output_files": [
+      "rule_output_69.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 147,
+     "output_files": [
+      "rule_output_69.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "redeem(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-redeem(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 96,
+     "output_files": [
+      "rule_output_84.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 162,
+     "output_files": [
+      "rule_output_84.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "deposit(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-deposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "deposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 58,
+     "output_files": [
+      "rule_output_44.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 81
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "info",
+       "message": "The rule result was successfully determined without running SMT solver (i.e. solely by static analysis)"
+      }
+     ],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "deposit(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-deposit(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 99,
+     "output_files": [
+      "rule_output_64.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 142,
+     "output_files": [
+      "rule_output_64.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "deposit(uint256)",
+     "rule_id": "deploymentParametersSane-Using general requirements-deposit(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 104,
+     "output_files": [
+      "rule_output_85.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "deploymentParametersSane",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 163,
+     "output_files": [
+      "rule_output_85.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 70
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "deploymentParametersSane",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-rate()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rate()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 10
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "rate()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 8
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 9
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-virtualShares()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "virtualShares()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "virtualShares()"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": null,
+     "rule_id": "shareBalanceMirror",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "shareBalanceMirror",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": null,
+     "rule_id": "shareBalanceMirror-Using general requirements",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "Using general requirements",
+     "status": "VERIFIED",
+     "node_type": "INDUCTION_STEPS",
+     "ui_id": 23,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 7,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-transferTokens(address,uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "transferTokens(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "info",
+       "message": "The rule result was successfully determined without running SMT solver (i.e. solely by static analysis)"
+      }
+     ],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-transferTokens(address,uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 59,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 115,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-transferTokens(address,uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 64,
+     "output_files": [
+      "rule_output_51.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 134,
+     "output_files": [
+      "rule_output_51.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "wrap(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-wrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "wrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 30,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 57
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "wrap(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-wrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 69,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 126,
+     "output_files": [
+      "rule_output_31.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "wrap(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-wrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 73,
+     "output_files": [
+      "rule_output_56.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 136,
+     "output_files": [
+      "rule_output_56.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-unwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "unwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-unwrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 78,
+     "output_files": [
+      "rule_output_33.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 124,
+     "output_files": [
+      "rule_output_33.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-unwrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 82,
+     "output_files": [
+      "rule_output_63.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 141,
+     "output_files": [
+      "rule_output_63.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "redeem(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-redeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "redeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 51,
+     "output_files": [
+      "rule_output_41.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 90
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "redeem(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-redeem(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 86,
+     "output_files": [
+      "rule_output_57.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 137,
+     "output_files": [
+      "rule_output_57.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "redeem(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-redeem(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 91,
+     "output_files": [
+      "rule_output_66.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 144,
+     "output_files": [
+      "rule_output_66.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "deposit(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-deposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "deposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 54,
+     "output_files": [
+      "rule_output_43.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 81
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "deposit(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-deposit(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 95,
+     "output_files": [
+      "rule_output_80.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 158,
+     "output_files": [
+      "rule_output_80.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "deposit(uint256)",
+     "rule_id": "shareBalanceMirror-Using general requirements-deposit(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 100,
+     "output_files": [
+      "rule_output_72.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 150,
+     "output_files": [
+      "rule_output_72.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "shareBalanceMirror-Induction base: After the constructor",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "Induction base: After the constructor",
+     "status": "VERIFIED",
+     "node_type": "INVARIANT_SUBCHECK",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction base: After the constructor"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "shareBalanceMirror-Induction base: After the constructor-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 34,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction base: After the constructor",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "sanity check for rule Induction base: Af...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 118,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction base: After the constructor",
+      "rule_not_vacuous",
+      "sanity check for rule Induction base: Af..."
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "shareBalanceMirror-Induction base: After the constructor-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 48,
+     "output_files": [
+      "rule_output_35.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction base: After the constructor",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "shareBalanceMirror",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 125,
+     "output_files": [
+      "rule_output_35.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 33
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "shareBalanceMirror",
+      "Induction base: After the constructor",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": null,
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "Using general requirements",
+     "status": "VERIFIED",
+     "node_type": "INDUCTION_STEPS",
+     "ui_id": 22,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 9,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-transferTokens(address,uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "transferTokens(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 29,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "info",
+       "message": "The rule result was successfully determined without running SMT solver (i.e. solely by static analysis)"
+      }
+     ],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-transferTokens(address,uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 61,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 116,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-transferTokens(address,uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 66,
+     "output_files": [
+      "rule_output_67.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 145,
+     "output_files": [
+      "rule_output_67.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "wrap(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-wrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "wrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 38,
+     "output_files": [
+      "rule_output_40.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 57
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "wrap(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-wrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 70,
+     "output_files": [
+      "rule_output_62.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 140,
+     "output_files": [
+      "rule_output_62.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "wrap(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-wrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 75,
+     "output_files": [
+      "rule_output_74.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 152,
+     "output_files": [
+      "rule_output_74.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-unwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "unwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_55.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-unwrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 79,
+     "output_files": [
+      "rule_output_75.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 153,
+     "output_files": [
+      "rule_output_75.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-unwrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 85,
+     "output_files": [
+      "rule_output_79.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 157,
+     "output_files": [
+      "rule_output_79.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "redeem(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-redeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "redeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 52,
+     "output_files": [
+      "rule_output_58.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 90
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "redeem(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-redeem(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 88,
+     "output_files": [
+      "rule_output_81.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 159,
+     "output_files": [
+      "rule_output_81.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "redeem(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-redeem(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 94,
+     "output_files": [
+      "rule_output_78.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 156,
+     "output_files": [
+      "rule_output_78.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "deposit(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-deposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "deposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 57,
+     "output_files": [
+      "rule_output_60.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 81
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "deposit(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-deposit(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 98,
+     "output_files": [
+      "rule_output_89.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 167,
+     "output_files": [
+      "rule_output_89.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "deposit(uint256)",
+     "rule_id": "totalSupplyEqualsSumOfBalances-Using general requirements-deposit(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 102,
+     "output_files": [
+      "rule_output_82.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "totalSupplyEqualsSumOfBalances",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 160,
+     "output_files": [
+      "rule_output_82.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 41
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "totalSupplyEqualsSumOfBalances",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": null,
+     "rule_id": "wrapperHoldsNoOwnShares",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "wrapperHoldsNoOwnShares",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": null,
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "Using general requirements",
+     "status": "VERIFIED",
+     "node_type": "INDUCTION_STEPS",
+     "ui_id": 25,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-transferTokens(address,uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "transferTokens(address,uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 27,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 2,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 75
+     },
+     "assert_type": "unknown",
+     "notifications": [
+      {
+       "severity": "info",
+       "message": "The rule result was successfully determined without running SMT solver (i.e. solely by static analysis)"
+      }
+     ],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-transferTokens(address,uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 60,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 113,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-transferTokens(address,uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 65,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "transferTokens(address,uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "transferTokens(address,uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 114,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "transferTokens(address,uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "wrap(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-wrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "wrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 32,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 57
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "wrap(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-wrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 68,
+     "output_files": [
+      "rule_output_38.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 131,
+     "output_files": [
+      "rule_output_38.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "wrap(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-wrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 74,
+     "output_files": [
+      "rule_output_42.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "wrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "wrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 129,
+     "output_files": [
+      "rule_output_42.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "wrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-unwrap(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "unwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 44,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 66
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-unwrap(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 77,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 120,
+     "output_files": [
+      "rule_output_32.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "unwrap(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-unwrap(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 81,
+     "output_files": [
+      "rule_output_45.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "unwrap(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "unwrap(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 130,
+     "output_files": [
+      "rule_output_45.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "unwrap(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "redeem(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-redeem(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "redeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 50,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 90
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "redeem(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-redeem(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 84,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 123,
+     "output_files": [
+      "rule_output_30.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "redeem(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-redeem(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 90,
+     "output_files": [
+      "rule_output_48.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "redeem(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "redeem(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 132,
+     "output_files": [
+      "rule_output_48.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "redeem(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "deposit(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-deposit(uint256)",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "deposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "METHOD_INSTANTIATION",
+     "ui_id": 55,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 5,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 81
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "deposit(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-deposit(uint256)-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 93,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "sanity check for rule Using general requ...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 121,
+     "output_files": [
+      "rule_output_29.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "rule_not_vacuous",
+      "sanity check for rule Using general requ..."
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "deposit(uint256)",
+     "rule_id": "wrapperHoldsNoOwnShares-Using general requirements-deposit(uint256)-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 101,
+     "output_files": [
+      "rule_output_50.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "deposit(uint256)",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "deposit(uint256)",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 133,
+     "output_files": [
+      "rule_output_50.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction step: after external (non-view) methods",
+      "Using general requirements",
+      "deposit(uint256)",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "wrapperHoldsNoOwnShares-Induction base: After the constructor",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "Induction base: After the constructor",
+     "status": "VERIFIED",
+     "node_type": "INVARIANT_SUBCHECK",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 3,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction base: After the constructor"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "wrapperHoldsNoOwnShares-Induction base: After the constructor-rule_not_vacuous",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 35,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction base: After the constructor",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "sanity check for rule Induction base: Af...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 117,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction base: After the constructor",
+      "rule_not_vacuous",
+      "sanity check for rule Induction base: Af..."
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": "wrapperHoldsNoOwnShares-Induction base: After the constructor-invariant_not_trivial_postcondition",
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "invariant_not_trivial_postcondition",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 41,
+     "output_files": [
+      "rule_output_36.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "src/Wrapper.sol",
+      "line": 28
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction base: After the constructor",
+      "invariant_not_trivial_postcondition"
+     ]
+    },
+    {
+     "rule_name": "wrapperHoldsNoOwnShares",
+     "method_name": "Induction base: After the constructor",
+     "rule_id": null,
+     "contract_name": "Wrapper",
+     "method_only": "Induction base: After the constructor",
+     "assert_message": "assert weak invariant in post-state",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 122,
+     "output_files": [
+      "rule_output_36.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 92
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "wrapperHoldsNoOwnShares",
+      "Induction base: After the constructor",
+      "invariant_not_trivial_postcondition",
+      "assert weak invariant in post-state"
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {}
+ }
+}

@@ -1,0 +1,1 @@
+{"main":"src/Wrapper.sol:Wrapper","closure":["src/Wrapper.sol:Wrapper"],"erc20":[],"harnesses":[],"proxies":[],"external_sources":{},"note":"No external calls: the tToken ledger, asset ledger and market are internal mappings."}

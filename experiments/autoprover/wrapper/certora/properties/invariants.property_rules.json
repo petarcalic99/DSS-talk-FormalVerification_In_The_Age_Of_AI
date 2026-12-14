@@ -1,0 +1,48 @@
+{
+  "unit": "invariants",
+  "spec": "certora/specs/invariants.spec",
+  "round": 1,
+  "closing_status": "ACCEPTED",
+  "closing_note": "ACCEPTED by the judge in round 1 on full run 2 (cb95a1f0...).",
+  "final_full_run": {
+    "parts": {"invariants-p1": "https://prover.certora.com/output/4881420/cb95a1f0ea544eec969e143bf490efab"},
+    "statuses": {
+      "shareBalanceMirror": "VERIFIED",
+      "totalSupplyEqualsSumOfBalances": "VERIFIED",
+      "balanceAtMostTotalSupply": "VERIFIED",
+      "deploymentParametersSane": "VERIFIED",
+      "wrapperHoldsNoOwnShares": "VERIFIED"
+    }
+  },
+  "properties": {
+    "total_supply_equals_sum_of_balances": {
+      "clauses": [
+        {"n": 1, "text": "totalSupply equals the sum of balanceOf over all addresses", "rules": ["totalSupplyEqualsSumOfBalances"], "status": "VERIFIED"},
+        {"n": 2, "text": "(hence every single balance is at most totalSupply)", "rules": ["balanceAtMostTotalSupply"], "status": "VERIFIED"}
+      ],
+      "rules": ["totalSupplyEqualsSumOfBalances", "balanceAtMostTotalSupply"],
+      "helpers": ["shareBalanceMirror"],
+      "status": "VERIFIED"
+    },
+    "deployment_parameters_sane": {
+      "clauses": [
+        {"n": 1, "text": "Under the deployer's stated assumption (constructor called with _rate > 0 and _virtualShares >= 1), rate > 0 and virtualShares >= 1 hold in every state", "rules": ["deploymentParametersSane"], "status": "VERIFIED", "note": "Written as a parametric rule (the induction step: from a state with rate > 0 and virtualShares >= 1, every method leaves both unchanged). The base step is the deployer premise itself (constructor stores its arguments unchanged); CVL cannot constrain constructor arguments in an invariant's base step, see commentary."},
+        {"n": 2, "text": "so no preview or conversion divides by zero", "rules": ["deploymentParametersSane"], "status": "VERIFIED", "note": "Consequence of clause 1: denominators are rate, totalSupply + virtualShares (>= virtualShares >= 1) and totalVaultShares() + 1 (overflow there reverts with an arithmetic panic, not a division by zero)."}
+      ],
+      "rules": ["deploymentParametersSane"],
+      "status": "VERIFIED"
+    },
+    "wrapper_holds_no_own_shares": {
+      "rules": ["wrapperHoldsNoOwnShares"],
+      "status": "VERIFIED",
+      "assumptions": ["preserved: e.msg.sender != currentContract (Wrapper contains no external call, so it can never be its own msg.sender)"]
+    }
+  },
+  "exports_for_components": {
+    "invariants": ["totalSupplyEqualsSumOfBalances()", "balanceAtMostTotalSupply(address)", "shareBalanceMirror(address)", "wrapperHoldsNoOwnShares()"],
+    "cvl_functions": ["requireDeploymentParametersSane() -- require justified by rule deploymentParametersSane + deployer premise (no invariant form possible, see commentary)"]
+  },
+  "requireInvariant_used": {
+    "certora/specs/invariants.spec": ["shareBalanceMirror", "totalSupplyEqualsSumOfBalances"]
+  }
+}

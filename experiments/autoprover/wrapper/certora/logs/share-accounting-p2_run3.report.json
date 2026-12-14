@@ -1,0 +1,1339 @@
+{
+ "job_id": "https://prover.certora.com/output/4881420/470513414b7548b1b2954bc5d4e5c9be",
+ "job_status": "SUCCEEDED",
+ "rules": {
+  "donationCannotZeroDeposit": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "victim's deposit succeeded but minted ze..."
+    }
+   ]
+  },
+  "donationCannotZeroDepositFromEmpty": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "victim's deposit succeeded but minted ze..."
+    }
+   ]
+  },
+  "donationCannotZeroWrap": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "victim's wrap succeeded but minted zero ..."
+    }
+   ]
+  },
+  "donationCannotZeroWrapFromEmpty": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "victim's wrap succeeded but minted zero ..."
+    }
+   ]
+  },
+  "envfreeFuncsStaticCheck": {
+   "counts": {
+    "VERIFIED": 12
+   },
+   "leaves": []
+  },
+  "previewRedeemIsLowerBound": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "previewUnwrapIsLowerBound": {
+   "counts": {
+    "VERIFIED": 1
+   },
+   "leaves": []
+  },
+  "sandwichFromNoSharesDeposit": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "sandwich from zero shares around a victi..."
+    }
+   ]
+  },
+  "sandwichFromNoSharesRedeem": {
+   "counts": {
+    "TIMEOUT": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "TIMEOUT",
+     "assert": "sandwichFromNoSharesRedeem"
+    }
+   ]
+  },
+  "sandwichFromNoSharesUnwrap": {
+   "counts": {
+    "TIMEOUT": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "TIMEOUT",
+     "assert": "sandwichFromNoSharesUnwrap"
+    }
+   ]
+  },
+  "sandwichFromNoSharesWrap": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "sandwich from zero shares around a victi..."
+    }
+   ]
+  },
+  "sandwichVictimDeposit": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "sandwich around a victim deposit was pro..."
+    }
+   ]
+  },
+  "sandwichVictimRedeem": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "sandwich around a victim redeem was prof..."
+    }
+   ]
+  },
+  "sandwichVictimUnwrap": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "sandwich around a victim unwrap was prof..."
+    }
+   ]
+  },
+  "sandwichVictimWrap": {
+   "counts": {
+    "VIOLATED": 1
+   },
+   "leaves": [
+    {
+     "method": null,
+     "status": "VIOLATED",
+     "assert": "sandwich around a victim wrap was profit..."
+    }
+   ]
+  }
+ },
+ "counterexamples": [
+  {
+   "rule": "donationCannotZeroDeposit",
+   "method": null,
+   "output_file": "rule_output_15.json",
+   "counterexample": "<counterexample><assert>victim's deposit succeeded but minted ze...</assert><source>certora/specs/share-accounting.spec:537</source><message>donationCannotZeroDeposit()</message><child><message>rule parameters setup</message></child><child><message>donationSetup(ea, ev)</message><child><message>donationSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ev.msg.sender, ea.msg.sender)</message><child><message>requireReachable2(a='0xc100', b='0xa180')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0xc100')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>attackerPrepares(ea, donateFirst, wrapAmount, donation)</message><child><message>attackerPrepares(donateFirst='false', wrapAmount='4', donation='5')</message><child><message>if (donateFirst)</message><child><message>donateFirst \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.wrap(ea, wrapAmount)</message><child><message>Wrapper.wrap(tTokens='4') \u21aa '1'</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffad4'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffad4'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='4') \u21aa '1'</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 4'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 4'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '2^252 - 1'</message></child></child><child><message>shares  \u21aa  '1'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '2^255'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '2^255 - 4'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 4'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0xa180'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xa180</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '2^252'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xa180'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2^252 - 1'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2^252'</message></child><child><message>Return</message></child></child></child><child><message>Wrapper.transferTokens(ea, currentContract, donation)</message><child><message>Wrapper.transferTokens(to='Wrapper', tTokens='5')</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffad4'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffad4'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '2^255 - 4'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '2^255 - 9'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 5'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>V = Wrapper.totalVaultShares()</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 5'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 5'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 5'</message></child></child><child><message>Return</message></child></child></child><child><message>minted = Wrapper.deposit(ev, a)</message><child><message>Wrapper.deposit(assets='9') \u21aa '0'</message><child><message>sender: '0xc100'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffad4'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffad4'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewDeposit(assets='9') \u21aa '0'</message><child><message>Wrapper.previewWrap(tTokens='1') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 5'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 5'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '2^252'</message></child></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.assetBalance['0xc100'] \u21aa '0x80000000000000049c97747490eae839d7f99173121cfe7996bf9a2324a387c8'</message></child><child><message>Store at Wrapper.assetBalance['0xc100'] \u21aa '0x80000000000000049c97747490eae839d7f99173121cfe7996bf9a2324a387bf'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 5'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 6'</message></child><child><message>Load from Wrapper.balanceOf['0xc100'] \u21aa '2^251 - 1'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xc100</message></child><child><message>newBalance = 0x7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</message></child></child><child><message>Sum of balanceGhost['*'] = '2^252'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xc100'] \u21aa '2^251 - 1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2^252'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2^252'</message></child><child><message>Return</message></child></child></child><child><message>require Wrapper.totalVaultShares() - V > 0</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 6'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 6'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 6'</message></child></child><child><message>Return</message></child></child></child><child><message>assert minted > 0</message><child><message>minted > 0 \u21aa 'false'</message><child><message>minted \u21aa '0'</message></child><child><message>0</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "donationCannotZeroDepositFromEmpty",
+   "method": null,
+   "output_file": "rule_output_18.json",
+   "counterexample": "<counterexample><assert>victim's deposit succeeded but minted ze...</assert><source>certora/specs/share-accounting.spec:559</source><message>donationCannotZeroDepositFromEmpty()</message><child><message>rule parameters setup</message></child><child><message>donationSetup(ea, ev)</message><child><message>donationSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ev.msg.sender, ea.msg.sender)</message><child><message>requireReachable2(a='0xc100', b='0xa180')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0xc100')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>require Wrapper.totalSupply() == 0 && Wrapper.totalVaultShares() == 0</message><child><message>Wrapper.totalSupply() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child></child><child><message>Return</message></child></child></child><child><message>attackerPrepares(ea, donateFirst, wrapAmount, donation)</message><child><message>attackerPrepares(donateFirst='false', wrapAmount='10', donation='12')</message><child><message>if (donateFirst)</message><child><message>donateFirst \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.wrap(ea, wrapAmount)</message><child><message>Wrapper.wrap(tTokens='10') \u21aa '20'</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='10') \u21aa '20'</message><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child><child><message>shares  \u21aa  '20'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '2^255'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '2^255 - 10'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '10'</message></child><child><message>Load from Wrapper.balanceOf['0xa180'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xa180</message></child><child><message>newBalance = 0x14</message></child></child><child><message>Sum of balanceGhost['*'] = '20'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xa180'] \u21aa '20'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '20'</message></child><child><message>Return</message></child></child></child><child><message>Wrapper.transferTokens(ea, currentContract, donation)</message><child><message>Wrapper.transferTokens(to='Wrapper', tTokens='12')</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '2^255 - 10'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '2^255 - 22'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '10'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '22'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>V = Wrapper.totalVaultShares()</message><child><message>Wrapper.totalVaultShares() \u21aa '22'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '22'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '22'</message></child></child><child><message>Return</message></child></child></child><child><message>minted = Wrapper.deposit(ev, a)</message><child><message>Wrapper.deposit(assets='8') \u21aa '0'</message><child><message>sender: '0xc100'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewDeposit(assets='8') \u21aa '0'</message><child><message>Wrapper.previewWrap(tTokens='1') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '22'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '22'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '20'</message></child></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.assetBalance['0xc100'] \u21aa '0x80000000000000049c97747490eae839d7f99173121cfe7996bf9a2324a387c8'</message></child><child><message>Store at Wrapper.assetBalance['0xc100'] \u21aa '0x80000000000000049c97747490eae839d7f99173121cfe7996bf9a2324a387c0'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '22'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '23'</message></child><child><message>Load from Wrapper.balanceOf['0xc100'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xc100</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '20'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xc100'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '20'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '20'</message></child><child><message>Return</message></child></child></child><child><message>require Wrapper.totalVaultShares() - V > 0</message><child><message>Wrapper.totalVaultShares() \u21aa '23'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '23'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '23'</message></child></child><child><message>Return</message></child></child></child><child><message>assert minted > 0</message><child><message>minted > 0 \u21aa 'false'</message><child><message>minted \u21aa '0'</message></child><child><message>0</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "donationCannotZeroWrap",
+   "method": null,
+   "output_file": "rule_output_16.json",
+   "counterexample": "<counterexample><assert>victim's wrap succeeded but minted zero ...</assert><source>certora/specs/share-accounting.spec:527</source><message>donationCannotZeroWrap()</message><child><message>rule parameters setup</message></child><child><message>donationSetup(ea, ev)</message><child><message>donationSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ev.msg.sender, ea.msg.sender)</message><child><message>requireReachable2(a='0xc100', b='0xa180')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0xc100')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>attackerPrepares(ea, donateFirst, wrapAmount, donation)</message><child><message>attackerPrepares(donateFirst='false', wrapAmount='4', donation='12')</message><child><message>if (donateFirst)</message><child><message>donateFirst \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.wrap(ea, wrapAmount)</message><child><message>Wrapper.wrap(tTokens='4') \u21aa '0'</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='4') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 17'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 17'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '2^254 + 5'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '2^254 + 1'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 17'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 13'</message></child><child><message>Load from Wrapper.balanceOf['0xa180'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xa180</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '0'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xa180'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child></child><child><message>Wrapper.transferTokens(ea, currentContract, donation)</message><child><message>Wrapper.transferTokens(to='Wrapper', tTokens='12')</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '2^254 + 1'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '2^254 - 11'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 13'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>V = Wrapper.totalVaultShares()</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child></child><child><message>Return</message></child></child></child><child><message>minted = Wrapper.wrap(ev, t)</message><child><message>Wrapper.wrap(tTokens='8') \u21aa '0'</message><child><message>sender: '0xc100'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '2^255'</message></child><child><message>Store at: sender.balance \u21aa '2^255'</message></child><child><message>Load from: receiver.balance \u21aa '2^255'</message></child><child><message>Store at: receiver.balance \u21aa '2^255'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='8') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0xc100'] \u21aa '0xa000000000000000000000000000000000000000000000000000000000000000'</message></child><child><message>Store at Wrapper.tBalance['0xc100'] \u21aa '0x9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 7'</message></child><child><message>Load from Wrapper.balanceOf['0xc100'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xc100</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '0'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xc100'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child></child><child><message>require Wrapper.totalVaultShares() - V > 0</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 7'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2^255 + 7'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 + 7'</message></child></child><child><message>Return</message></child></child></child><child><message>assert minted > 0</message><child><message>minted > 0 \u21aa 'false'</message><child><message>minted \u21aa '0'</message></child><child><message>0</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "donationCannotZeroWrapFromEmpty",
+   "method": null,
+   "output_file": "rule_output_17.json",
+   "counterexample": "<counterexample><assert>victim's wrap succeeded but minted zero ...</assert><source>certora/specs/share-accounting.spec:548</source><message>donationCannotZeroWrapFromEmpty()</message><child><message>rule parameters setup</message></child><child><message>donationSetup(ea, ev)</message><child><message>donationSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ev.msg.sender, ea.msg.sender)</message><child><message>requireReachable2(a='0xc100', b='0xa180')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0xc100')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>require Wrapper.totalSupply() == 0 && Wrapper.totalVaultShares() == 0</message><child><message>Wrapper.totalSupply() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child></child><child><message>Return</message></child></child></child><child><message>attackerPrepares(ea, donateFirst, wrapAmount, donation)</message><child><message>attackerPrepares(donateFirst='true', wrapAmount='2', donation='12')</message><child><message>if (donateFirst)</message><child><message>donateFirst \u21aa 'true'</message></child><child><message>THEN branch</message><child><message>Wrapper.transferTokens(ea, currentContract, donation)</message><child><message>Wrapper.transferTokens(to='Wrapper', tTokens='12')</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '24'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '12'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child><child><message>Return</message></child></child></child><child><message>Wrapper.wrap(ea, wrapAmount)</message><child><message>Wrapper.wrap(tTokens='2') \u21aa '0'</message><child><message>sender: '0xa180'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4b8'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='2') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '12'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0xa180'] \u21aa '12'</message></child><child><message>Store at Wrapper.tBalance['0xa180'] \u21aa '10'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '14'</message></child><child><message>Load from Wrapper.balanceOf['0xa180'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xa180</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '0'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xa180'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>V = Wrapper.totalVaultShares()</message><child><message>Wrapper.totalVaultShares() \u21aa '14'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '14'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '14'</message></child></child><child><message>Return</message></child></child></child><child><message>minted = Wrapper.wrap(ev, t)</message><child><message>Wrapper.wrap(tTokens='8') \u21aa '0'</message><child><message>sender: '0xc100'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef89'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='8') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '14'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '14'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0xc100'] \u21aa '0xa000000000000000000000000000000000000000000000000000000000000000'</message></child><child><message>Store at Wrapper.tBalance['0xc100'] \u21aa '0x9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '14'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '22'</message></child><child><message>Load from Wrapper.balanceOf['0xc100'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0xc100</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '0'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0xc100'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child></child><child><message>require Wrapper.totalVaultShares() - V > 0</message><child><message>Wrapper.totalVaultShares() \u21aa '22'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '22'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '22'</message></child></child><child><message>Return</message></child></child></child><child><message>assert minted > 0</message><child><message>minted > 0 \u21aa 'false'</message><child><message>minted \u21aa '0'</message></child><child><message>0</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "sandwichFromNoSharesDeposit",
+   "method": null,
+   "output_file": "rule_output_25.json",
+   "counterexample": "<counterexample><assert>sandwich from zero shares around a victi...</assert><source>certora/specs/share-accounting.spec:469</source><message>sandwichFromNoSharesDeposit()</message><child><message>rule parameters setup</message></child><child><message>sandwichSetup(ea, ev)</message><child><message>sandwichSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ea.msg.sender, ev.msg.sender)</message><child><message>requireReachable2(a='0x101', b='DummyERC20Impl')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0x101')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>require Wrapper.balanceOf(ea.msg.sender) == 0</message><child><message>Wrapper.balanceOf('0x101') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x101'] \u21aa '0'</message></child><child><message>Return</message></child></child></child><child><message>before = accountValue(ea.msg.sender)</message><child><message>accountValue(a='0x101') \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message><child><message>Wrapper.tBalance('0x101') \u21aa '2^256 - 2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x101'] \u21aa '2^256 - 2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x101') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.assetBalance['0x101'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='0') \u21aa '0'</message><child><message>Wrapper.balanceOf('0x101') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x101'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '1'</message><child><message>Wrapper.totalSupply() \u21aa '0'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '0'</message><child><message>s \u21aa '0'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '2'</message><child><message>Wrapper.totalVaultShares() \u21aa '1'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '1'</message><child><message>Wrapper.totalSupply() \u21aa '0'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message><child><message>Wrapper.tBalance(a) \u21aa '2^256 - 2'</message></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0'</message><child><message>Wrapper.assetBalance(a) \u21aa '0'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0'</message></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message></child></child></child></child></child></child><child><message>frontRun(ea, kind, amount)</message><child><message>frontRun(kind='0', amount='5')</message><child><message>if (kind == 0)</message><child><message>kind == 0 \u21aa 'true'</message><child><message>kind \u21aa '0'</message></child><child><message>0</message></child></child><child><message>THEN branch</message><child><message>Wrapper.wrap(ea, amount)</message><child><message>Wrapper.wrap(tTokens='5') \u21aa '2'</message><child><message>sender: '0x101'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewWrap(tTokens='5') \u21aa '2'</message><child><message>Wrapper.totalVaultShares() \u21aa '1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child><child><message>shares  \u21aa  '2'</message></child><child><message>Load from Wrapper.tBalance['0x101'] \u21aa '2^256 - 2'</message></child><child><message>Store at Wrapper.tBalance['0x101'] \u21aa '2^256 - 7'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '6'</message></child><child><message>Load from Wrapper.balanceOf['0x101'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x101</message></child><child><message>newBalance = 0x2</message></child></child><child><message>Sum of balanceGhost['*'] = '2'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x101'] \u21aa '2'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>Wrapper.deposit(ev, x)</message><child><message>Wrapper.deposit(assets='1') \u21aa '0'</message><child><message>sender: 'DummyERC20Impl'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewDeposit(assets='1') \u21aa '0'</message><child><message>Wrapper.previewWrap(tTokens='2') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '6'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '6'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.assetBalance['DummyERC20Impl'] \u21aa '1'</message></child><child><message>Store at Wrapper.assetBalance['DummyERC20Impl'] \u21aa '0'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '6'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '8'</message></child><child><message>Load from Wrapper.balanceOf['DummyERC20Impl'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x100</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '2'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['DummyERC20Impl'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child></child><child><message>backRun(ea, useRedeem, back)</message><child><message>backRun(useRedeem='false', shares='1')</message><child><message>if (useRedeem)</message><child><message>useRedeem \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.unwrap(ea, shares)</message><child><message>Wrapper.unwrap(shares='1') \u21aa '3'</message><child><message>sender: '0x101'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewUnwrap(shares='1') \u21aa '3'</message><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '8'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '8'</message></child></child></child><child><message>tTokens  \u21aa  '3'</message></child><child><message>Load from Wrapper.balanceOf['0x101'] \u21aa '2'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x101</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '1'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x101'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '8'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '5'</message></child><child><message>Load from Wrapper.tBalance['0x101'] \u21aa '2^256 - 7'</message></child><child><message>Store at Wrapper.tBalance['0x101'] \u21aa '2^256 - 4'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>assert accountValue(ea.msg.sender) <= before</message><child><message>accountValue(a='0x101') \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message><child><message>Wrapper.tBalance('0x101') \u21aa '2^256 - 4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x101'] \u21aa '2^256 - 4'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x101') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.assetBalance['0x101'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='1') \u21aa '3'</message><child><message>Wrapper.balanceOf('0x101') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x101'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '5'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '5'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '5'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '2'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '3'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '6'</message><child><message>s \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '6'</message><child><message>Wrapper.totalVaultShares() \u21aa '5'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '2'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x6f05b59d3b1ffffffffffffffffffffffffffffffffffffffffffffffffffffe43e9298b1380000'</message><child><message>Wrapper.tBalance(a) \u21aa '2^256 - 4'</message></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0'</message><child><message>Wrapper.assetBalance(a) \u21aa '0'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '3'</message></child><child><message>Wrapper.rate() \u21aa '0x6f05b59d3b20000'</message></child></child></child></child></child><child><message>accountValue(ea.msg.sender) <= before \u21aa 'false'</message><child><message>accountValue(ea.msg.sender) \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>before \u21aa '0x6f05b59d3b1fffffffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "sandwichFromNoSharesWrap",
+   "method": null,
+   "output_file": "rule_output_22.json",
+   "counterexample": "<counterexample><assert>sandwich from zero shares around a victi...</assert><source>certora/specs/share-accounting.spec:458</source><message>sandwichFromNoSharesWrap()</message><child><message>rule parameters setup</message></child><child><message>sandwichSetup(ea, ev)</message><child><message>sandwichSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ea.msg.sender, ev.msg.sender)</message><child><message>requireReachable2(a='0x7fffffffffffffffffffffffffffffffffffffff', b='0x3fffffffffffffffffffffffffffffffffffffff')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0x7fffffffffffffffffffffffffffffffffffffff')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>require Wrapper.balanceOf(ea.msg.sender) == 0</message><child><message>Wrapper.balanceOf('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Return</message></child></child></child><child><message>before = accountValue(ea.msg.sender)</message><child><message>accountValue(a='0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x6f05b59d3b200020e000000000000000000000000000000000000000000000002446c4da64ffffc'</message><child><message>Wrapper.tBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '2^255 - 1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x8000000000000001024121797fb362cca73e97d12bf657aa98f9e9b7b003c5b4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x8000000000000001024121797fb362cca73e97d12bf657aa98f9e9b7b003c5b4'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='0') \u21aa '0'</message><child><message>Wrapper.balanceOf('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '6'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '6'</message><child><message>Wrapper.totalSupply() \u21aa '0'</message></child><child><message>Wrapper.virtualShares() \u21aa '6'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '0'</message><child><message>s \u21aa '0'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db8'</message><child><message>Wrapper.totalVaultShares() \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '6'</message><child><message>Wrapper.totalSupply() \u21aa '0'</message></child><child><message>Wrapper.virtualShares() \u21aa '6'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x6f05b59d3b200020e000000000000000000000000000000000000000000000002446c4da64ffffc'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc'</message><child><message>Wrapper.tBalance(a) \u21aa '2^255 - 1'</message></child><child><message>Wrapper.rate() \u21aa '4'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x6f05b59d3b200000e000000000000000000000000000000000000000000000002446c4da6500000'</message><child><message>Wrapper.assetBalance(a) \u21aa '0x8000000000000001024121797fb362cca73e97d12bf657aa98f9e9b7b003c5b4'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0'</message></child><child><message>Wrapper.rate() \u21aa '4'</message></child></child></child></child></child></child><child><message>frontRun(ea, kind, amount)</message><child><message>frontRun(kind='1', amount='0x812090bcbfd9b166539f4be895fb2bd54c7cf4dbd801e2d9f')</message><child><message>if (kind == 0)</message><child><message>kind == 0 \u21aa 'false'</message><child><message>kind \u21aa '1'</message></child><child><message>0</message></child></child><child><message>ELSE branch</message><child><message>if (kind == 1)</message><child><message>kind == 1 \u21aa 'true'</message><child><message>kind \u21aa '1'</message></child><child><message>1</message></child></child><child><message>THEN branch</message><child><message>Wrapper.deposit(ea, amount)</message><child><message>Wrapper.deposit(assets='0x812090bcbfd9b166539f4be895fb2bd54c7cf4dbd801e2d9f') \u21aa '1'</message><child><message>sender: '0x7fffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed37'</message></child><child><message>Store at: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed37'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ec'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ec'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewDeposit(assets='0x812090bcbfd9b166539f4be895fb2bd54c7cf4dbd801e2d9f') \u21aa '1'</message><child><message>Wrapper.previewWrap(tTokens='0x1c00000000000000000000000000000000000000000000000110aaee62c70000') \u21aa '1'</message><child><message>Wrapper.totalVaultShares() \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child></child></child><child><message>shares  \u21aa  '1'</message></child><child><message>Load from Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x8000000000000001024121797fb362cca73e97d12bf657aa98f9e9b7b003c5b4'</message></child><child><message>Store at Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x7ffffffffffffff8f03815ad82184c676d49d947cc439a55d12a9bfa2fe59815'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0x99b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6ca6307f54146db7'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0xb5b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db7'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x7fffffffffffffffffffffffffffffffffffffff</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '1'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '1'</message></child><child><message>Return</message></child></child></child></child></child></child></child></child></child><child><message>Wrapper.wrap(ev, x)</message><child><message>Wrapper.wrap(tTokens='0x124924924924924924924924924924924924924924924924924924924924924a') \u21aa '0'</message><child><message>sender: '0x3fffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ec'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ec'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='0x124924924924924924924924924924924924924924924924924924924924924a') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '0xb5b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db7'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xb5b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db7'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0x3fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x8924924924924924924924924924924924924924924924924924924924924925'</message></child><child><message>Store at Wrapper.tBalance['0x3fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x76db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xb5b6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db7'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0xc800000000000000000000000000000000000000000000000000000000000001'</message></child><child><message>Load from Wrapper.balanceOf['0x3fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x3fffffffffffffffffffffffffffffffffffffff</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '1'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x3fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '1'</message></child><child><message>Return</message></child></child></child><child><message>backRun(ea, useRedeem, back)</message><child><message>backRun(useRedeem='true', shares='1')</message><child><message>if (useRedeem)</message><child><message>useRedeem \u21aa 'true'</message></child><child><message>THEN branch</message><child><message>Wrapper.redeem(ea, shares)</message><child><message>Wrapper.redeem(shares='1') \u21aa '0x83c3306d0275a558bdd1916045733c66b689f4a1a2f2404c1'</message><child><message>sender: '0x7fffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed37'</message></child><child><message>Store at: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed37'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ec'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7ec'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewUnwrap(shares='1') \u21aa '0x1c92492492492492492492492492492492492492492492492492492492492492'</message><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0xc800000000000000000000000000000000000000000000000000000000000001'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xc800000000000000000000000000000000000000000000000000000000000001'</message></child></child></child><child><message>tTokens  \u21aa  '0x1c92492492492492492492492492492492492492492492492492492492492492'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '1'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x7fffffffffffffffffffffffffffffffffffffff</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '0'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '0'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xc800000000000000000000000000000000000000000000000000000000000001'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0xab6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6f'</message></child><child><message>assets  \u21aa  '0x83c3306d0275a558bdd1916045733c66b689f4a1a2f2404c1'</message></child><child><message>Load from Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x7ffffffffffffff8f03815ad82184c676d49d947cc439a55d12a9bfa2fe59815'</message></child><child><message>Store at Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x80000000000000012c6b1c7da972a1f34a62ef4c237760c139c9e6145f099cd6'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>assert accountValue(ea.msg.sender) <= before</message><child><message>accountValue(a='0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x6f05b59d3b200021049249249249249249249249249249249249249249249248c6d32b2dd97fffc'</message><child><message>Wrapper.tBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '2^255 - 1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x80000000000000012c6b1c7da972a1f34a62ef4c237760c139c9e6145f099cd6'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x80000000000000012c6b1c7da972a1f34a62ef4c237760c139c9e6145f099cd6'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='0') \u21aa '0'</message><child><message>Wrapper.balanceOf('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '0xab6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6f'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0xab6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6f'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xab6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6f'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '6'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '6'</message><child><message>Wrapper.totalSupply() \u21aa '0'</message></child><child><message>Wrapper.virtualShares() \u21aa '6'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '0'</message><child><message>s \u21aa '0'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '0xab6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db70'</message><child><message>Wrapper.totalVaultShares() \u21aa '0xab6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6db6f'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '6'</message><child><message>Wrapper.totalSupply() \u21aa '0'</message></child><child><message>Wrapper.virtualShares() \u21aa '6'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x6f05b59d3b200021049249249249249249249249249249249249249249249248c6d32b2dd97fffc'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc'</message><child><message>Wrapper.tBalance(a) \u21aa '2^255 - 1'</message></child><child><message>Wrapper.rate() \u21aa '4'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x6f05b59d3b200001049249249249249249249249249249249249249249249248c6d32b2dd980000'</message><child><message>Wrapper.assetBalance(a) \u21aa '0x80000000000000012c6b1c7da972a1f34a62ef4c237760c139c9e6145f099cd6'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0'</message></child><child><message>Wrapper.rate() \u21aa '4'</message></child></child></child></child></child><child><message>accountValue(ea.msg.sender) <= before \u21aa 'false'</message><child><message>accountValue(ea.msg.sender) \u21aa '0x6f05b59d3b200021049249249249249249249249249249249249249249249248c6d32b2dd97fffc'</message></child><child><message>before \u21aa '0x6f05b59d3b200020e000000000000000000000000000000000000000000000002446c4da64ffffc'</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "sandwichVictimDeposit",
+   "method": null,
+   "output_file": "rule_output_24.json",
+   "counterexample": "<counterexample><assert>sandwich around a victim deposit was pro...</assert><source>certora/specs/share-accounting.spec:426</source><message>sandwichVictimDeposit()</message><child><message>rule parameters setup</message></child><child><message>sandwichSetup(ea, ev)</message><child><message>sandwichSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ea.msg.sender, ev.msg.sender)</message><child><message>requireReachable2(a='0x408', b='0x402')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0x408')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>before = accountValue(ea.msg.sender)</message><child><message>accountValue(a='0x408') \u21aa '0x1158e460913d0005'</message><child><message>Wrapper.tBalance('0x408') \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x408'] \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x408') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.assetBalance['0x408'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='2') \u21aa '3'</message><child><message>Wrapper.balanceOf('0x408') \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x408'] \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '12'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '12'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '5'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '7'</message><child><message>Wrapper.totalSupply() \u21aa '2'</message></child><child><message>Wrapper.virtualShares() \u21aa '5'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '3'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '26'</message><child><message>s \u21aa '2'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '13'</message><child><message>Wrapper.totalVaultShares() \u21aa '12'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '7'</message><child><message>Wrapper.totalSupply() \u21aa '2'</message></child><child><message>Wrapper.virtualShares() \u21aa '5'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x1158e460913d0005'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x6f05b59d3b20002'</message><child><message>Wrapper.tBalance(a) \u21aa '2'</message></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0'</message><child><message>Wrapper.assetBalance(a) \u21aa '0'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0xa688906bd8b0003'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '3'</message></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message></child></child></child></child></child></child><child><message>frontRun(ea, kind, amount)</message><child><message>frontRun(kind='0', amount='0')</message><child><message>if (kind == 0)</message><child><message>kind == 0 \u21aa 'true'</message><child><message>kind \u21aa '0'</message></child><child><message>0</message></child></child><child><message>THEN branch</message><child><message>Wrapper.wrap(ea, amount)</message><child><message>Wrapper.wrap(tTokens='0') \u21aa '0'</message><child><message>sender: '0x408'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Load from: receiver.balance \u21aa '2^256 - 4104'</message></child><child><message>Store at: receiver.balance \u21aa '2^256 - 4104'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewWrap(tTokens='0') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '12'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0x408'] \u21aa '2'</message></child><child><message>Store at Wrapper.tBalance['0x408'] \u21aa '2'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child><child><message>Load from Wrapper.balanceOf['0x408'] \u21aa '2'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x408</message></child><child><message>newBalance = 0x2</message></child></child><child><message>Sum of balanceGhost['*'] = '2'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x408'] \u21aa '2'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>Wrapper.deposit(ev, a)</message><child><message>Wrapper.deposit(assets='1') \u21aa '1'</message><child><message>sender: '0x402'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '2^256 - 4104'</message></child><child><message>Store at: receiver.balance \u21aa '2^256 - 4104'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewDeposit(assets='1') \u21aa '1'</message><child><message>Wrapper.previewWrap(tTokens='3') \u21aa '1'</message><child><message>Wrapper.totalVaultShares() \u21aa '12'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child></child></child><child><message>shares  \u21aa  '1'</message></child><child><message>Load from Wrapper.assetBalance['0x402'] \u21aa '1'</message></child><child><message>Store at Wrapper.assetBalance['0x402'] \u21aa '0'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '12'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '15'</message></child><child><message>Load from Wrapper.balanceOf['0x402'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x402</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '3'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x402'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '3'</message></child><child><message>Return</message></child></child></child><child><message>backRun(ea, useRedeem, back)</message><child><message>backRun(useRedeem='false', shares='0')</message><child><message>if (useRedeem)</message><child><message>useRedeem \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.unwrap(ea, shares)</message><child><message>Wrapper.unwrap(shares='0') \u21aa '0'</message><child><message>sender: '0x408'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Load from: receiver.balance \u21aa '2^256 - 4104'</message></child><child><message>Store at: receiver.balance \u21aa '2^256 - 4104'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewUnwrap(shares='0') \u21aa '0'</message><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '15'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '15'</message></child></child></child><child><message>tTokens  \u21aa  '0'</message></child><child><message>Load from Wrapper.balanceOf['0x408'] \u21aa '2'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x408</message></child><child><message>newBalance = 0x2</message></child></child><child><message>Sum of balanceGhost['*'] = '3'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x408'] \u21aa '2'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '3'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '15'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '15'</message></child><child><message>Load from Wrapper.tBalance['0x408'] \u21aa '2'</message></child><child><message>Store at Wrapper.tBalance['0x408'] \u21aa '2'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>assert accountValue(ea.msg.sender) <= before</message><child><message>accountValue(a='0x408') \u21aa '0x14d1120d7b160006'</message><child><message>Wrapper.tBalance('0x408') \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x408'] \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x408') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.assetBalance['0x408'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='2') \u21aa '4'</message><child><message>Wrapper.balanceOf('0x408') \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x408'] \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '15'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '15'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '15'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '3'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '5'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '8'</message><child><message>Wrapper.totalSupply() \u21aa '3'</message></child><child><message>Wrapper.virtualShares() \u21aa '5'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '4'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '32'</message><child><message>s \u21aa '2'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '16'</message><child><message>Wrapper.totalVaultShares() \u21aa '15'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '8'</message><child><message>Wrapper.totalSupply() \u21aa '3'</message></child><child><message>Wrapper.virtualShares() \u21aa '5'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x14d1120d7b160006'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x6f05b59d3b20002'</message><child><message>Wrapper.tBalance(a) \u21aa '2'</message></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0'</message><child><message>Wrapper.assetBalance(a) \u21aa '0'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0xde0b6b3a7640004'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '4'</message></child><child><message>Wrapper.rate() \u21aa '0x3782dace9d90001'</message></child></child></child></child></child><child><message>accountValue(ea.msg.sender) <= before \u21aa 'false'</message><child><message>accountValue(ea.msg.sender) \u21aa '0x14d1120d7b160006'</message></child><child><message>before \u21aa '0x1158e460913d0005'</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "sandwichVictimRedeem",
+   "method": null,
+   "output_file": "rule_output_20.json",
+   "counterexample": "<counterexample><assert>sandwich around a victim redeem was prof...</assert><source>certora/specs/share-accounting.spec:446</source><message>sandwichVictimRedeem()</message><child><message>rule parameters setup</message></child><child><message>sandwichSetup(ea, ev)</message><child><message>sandwichSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ea.msg.sender, ev.msg.sender)</message><child><message>requireReachable2(a='0x400000000000000000000000000000000000003c', b='0x200000000000000000000000000000000000001e')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0x400000000000000000000000000000000000003c')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>before = accountValue(ea.msg.sender)</message><child><message>accountValue(a='0x400000000000000000000000000000000000003c') \u21aa '0x40000000000000000000000000000000000000000000000003782dace9d8ffff7ffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message><child><message>Wrapper.tBalance('0x400000000000000000000000000000000000003c') \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^255 - 1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x400000000000000000000000000000000000003c') \u21aa '2^254 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.assetBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^254 - 1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='1') \u21aa '0'</message><child><message>Wrapper.balanceOf('0x400000000000000000000000000000000000003c') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '3'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '4'</message><child><message>Wrapper.totalSupply() \u21aa '3'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '3'</message><child><message>s \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '3'</message><child><message>Wrapper.totalVaultShares() \u21aa '2'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '4'</message><child><message>Wrapper.totalSupply() \u21aa '3'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x40000000000000000000000000000000000000000000000003782dace9d8ffff7ffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance(a) \u21aa '2^255 - 1'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x3782dace9d8fffffffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message><child><message>Wrapper.assetBalance(a) \u21aa '2^254 - 1'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child></child></child></child></child><child><message>frontRun(ea, kind, amount)</message><child><message>frontRun(kind='1', amount='1')</message><child><message>if (kind == 0)</message><child><message>kind == 0 \u21aa 'false'</message><child><message>kind \u21aa '1'</message></child><child><message>0</message></child></child><child><message>ELSE branch</message><child><message>if (kind == 1)</message><child><message>kind == 1 \u21aa 'true'</message><child><message>kind \u21aa '1'</message></child><child><message>1</message></child></child><child><message>THEN branch</message><child><message>Wrapper.deposit(ea, amount)</message><child><message>Wrapper.deposit(assets='1') \u21aa '0'</message><child><message>sender: '0x400000000000000000000000000000000000003c'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewDeposit(assets='1') \u21aa '0'</message><child><message>Wrapper.previewWrap(tTokens='0') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '2'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.assetBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^254 - 1'</message></child><child><message>Store at Wrapper.assetBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^254 - 2'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child><child><message>Load from Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '1'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x400000000000000000000000000000000000003c</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '3'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '3'</message></child><child><message>Return</message></child></child></child></child></child></child></child></child></child><child><message>Wrapper.redeem(ev, s)</message><child><message>Wrapper.redeem(shares='2') \u21aa '0x9392ee8e921d5d073aff322e62439fcf32d7f344649470f90'</message><child><message>sender: '0x200000000000000000000000000000000000001e'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewUnwrap(shares='2') \u21aa '1'</message><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child></child></child><child><message>tTokens  \u21aa  '1'</message></child><child><message>Load from Wrapper.balanceOf['0x200000000000000000000000000000000000001e'] \u21aa '2'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x200000000000000000000000000000000000001e</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '1'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x200000000000000000000000000000000000001e'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '3'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child><child><message>assets  \u21aa  '0x9392ee8e921d5d073aff322e62439fcf32d7f344649470f90'</message></child><child><message>Load from Wrapper.assetBalance['0x200000000000000000000000000000000000001e'] \u21aa '2^255'</message></child><child><message>Store at Wrapper.assetBalance['0x200000000000000000000000000000000000001e'] \u21aa '0x8000000000000009392ee8e921d5d073aff322e62439fcf32d7f344649470f90'</message></child><child><message>Return</message></child></child></child><child><message>backRun(ea, useRedeem, back)</message><child><message>backRun(useRedeem='false', shares='0')</message><child><message>if (useRedeem)</message><child><message>useRedeem \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.unwrap(ea, shares)</message><child><message>Wrapper.unwrap(shares='0') \u21aa '0'</message><child><message>sender: '0x400000000000000000000000000000000000003c'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: sender.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43c'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewUnwrap(shares='0') \u21aa '0'</message><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child></child></child><child><message>tTokens  \u21aa  '0'</message></child><child><message>Load from Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '1'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x400000000000000000000000000000000000003c</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '1'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^255 - 1'</message></child><child><message>Store at Wrapper.tBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^255 - 1'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>assert accountValue(ea.msg.sender) <= before</message><child><message>accountValue(a='0x400000000000000000000000000000000000003c') \u21aa '0x40000000000000000000000000000000000000000000000003782dace9d8ffffffffffffffffffffffffffffffffffffffffffffffffffffe43e9298b1380000'</message><child><message>Wrapper.tBalance('0x400000000000000000000000000000000000003c') \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^255 - 1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x400000000000000000000000000000000000003c') \u21aa '2^254 - 2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.assetBalance['0x400000000000000000000000000000000000003c'] \u21aa '2^254 - 2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='1') \u21aa '1'</message><child><message>Wrapper.balanceOf('0x400000000000000000000000000000000000003c') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '1'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '2'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '1'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '2'</message><child><message>s \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '2'</message><child><message>Wrapper.totalVaultShares() \u21aa '1'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '2'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '1'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x40000000000000000000000000000000000000000000000003782dace9d8ffffffffffffffffffffffffffffffffffffffffffffffffffffe43e9298b1380000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance(a) \u21aa '2^255 - 1'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x3782dace9d8ffffffffffffffffffffffffffffffffffffffffffffffffffffe43e9298b1380000'</message><child><message>Wrapper.assetBalance(a) \u21aa '2^254 - 2'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '2^255'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '1'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child></child></child></child><child><message>accountValue(ea.msg.sender) <= before \u21aa 'false'</message><child><message>accountValue(ea.msg.sender) \u21aa '0x40000000000000000000000000000000000000000000000003782dace9d8ffffffffffffffffffffffffffffffffffffffffffffffffffffe43e9298b1380000'</message></child><child><message>before \u21aa '0x40000000000000000000000000000000000000000000000003782dace9d8ffff7ffffffffffffffffffffffffffffffffffffffffffffffff21f494c589c0000'</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "sandwichVictimUnwrap",
+   "method": null,
+   "output_file": "rule_output_23.json",
+   "counterexample": "<counterexample><assert>sandwich around a victim unwrap was prof...</assert><source>certora/specs/share-accounting.spec:436</source><message>sandwichVictimUnwrap()</message><child><message>rule parameters setup</message></child><child><message>sandwichSetup(ea, ev)</message><child><message>sandwichSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ea.msg.sender, ev.msg.sender)</message><child><message>requireReachable2(a='0x403', b='0x402')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0x403')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>before = accountValue(ea.msg.sender)</message><child><message>accountValue(a='0x403') \u21aa '0x53444835ec580000'</message><child><message>Wrapper.tBalance('0x403') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x403'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x403') \u21aa '3'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.assetBalance['0x403'] \u21aa '3'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='7') \u21aa '1'</message><child><message>Wrapper.balanceOf('0x403') \u21aa '7'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x403'] \u21aa '7'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '4'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '4'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '4'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '16'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '16'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '18'</message><child><message>Wrapper.totalSupply() \u21aa '16'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '1'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '35'</message><child><message>s \u21aa '7'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '5'</message><child><message>Wrapper.totalVaultShares() \u21aa '4'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '18'</message><child><message>Wrapper.totalSupply() \u21aa '16'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x53444835ec580000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>Wrapper.tBalance(a) \u21aa '1'</message></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x29a2241af62c0000'</message><child><message>Wrapper.assetBalance(a) \u21aa '3'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '1'</message></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message></child></child></child></child></child></child><child><message>frontRun(ea, kind, amount)</message><child><message>frontRun(kind='1', amount='1')</message><child><message>if (kind == 0)</message><child><message>kind == 0 \u21aa 'false'</message><child><message>kind \u21aa '1'</message></child><child><message>0</message></child></child><child><message>ELSE branch</message><child><message>if (kind == 1)</message><child><message>kind == 1 \u21aa 'true'</message><child><message>kind \u21aa '1'</message></child><child><message>1</message></child></child><child><message>THEN branch</message><child><message>Wrapper.deposit(ea, amount)</message><child><message>Wrapper.deposit(assets='1') \u21aa '0'</message><child><message>sender: '0x403'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff044'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff044'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1b'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1b'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewDeposit(assets='1') \u21aa '0'</message><child><message>Wrapper.previewWrap(tTokens='0') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '4'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '4'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '16'</message></child></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.assetBalance['0x403'] \u21aa '3'</message></child><child><message>Store at Wrapper.assetBalance['0x403'] \u21aa '2'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '4'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '4'</message></child><child><message>Load from Wrapper.balanceOf['0x403'] \u21aa '7'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x403</message></child><child><message>newBalance = 0x7</message></child></child><child><message>Sum of balanceGhost['*'] = '16'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x403'] \u21aa '7'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '16'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '16'</message></child><child><message>Return</message></child></child></child></child></child></child></child></child></child><child><message>Wrapper.unwrap(ev, s)</message><child><message>Wrapper.unwrap(shares='9') \u21aa '2'</message><child><message>sender: '0x402'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1b'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1b'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewUnwrap(shares='9') \u21aa '2'</message><child><message>Load from Wrapper.totalSupply \u21aa '16'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '4'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '4'</message></child></child></child><child><message>tTokens  \u21aa  '2'</message></child><child><message>Load from Wrapper.balanceOf['0x402'] \u21aa '9'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x402</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '7'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x402'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '16'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '7'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '4'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child><child><message>Load from Wrapper.tBalance['0x402'] \u21aa '3'</message></child><child><message>Store at Wrapper.tBalance['0x402'] \u21aa '5'</message></child><child><message>Return</message></child></child></child><child><message>backRun(ea, useRedeem, back)</message><child><message>backRun(useRedeem='true', shares='6')</message><child><message>if (useRedeem)</message><child><message>useRedeem \u21aa 'true'</message></child><child><message>THEN branch</message><child><message>Wrapper.redeem(ea, shares)</message><child><message>Wrapper.redeem(shares='6') \u21aa '3'</message><child><message>sender: '0x403'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff044'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff044'</message></child><child><message>Load from: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1b'</message></child><child><message>Store at: receiver.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa1b'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.previewUnwrap(shares='6') \u21aa '2'</message><child><message>Load from Wrapper.totalSupply \u21aa '7'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child></child></child><child><message>tTokens  \u21aa  '2'</message></child><child><message>Load from Wrapper.balanceOf['0x403'] \u21aa '7'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x403</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '1'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x403'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '7'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child><child><message>assets  \u21aa  '3'</message></child><child><message>Load from Wrapper.assetBalance['0x403'] \u21aa '2'</message></child><child><message>Store at Wrapper.assetBalance['0x403'] \u21aa '5'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>assert accountValue(ea.msg.sender) <= before</message><child><message>accountValue(a='0x403') \u21aa '0x5a34a38fc00a0000'</message><child><message>Wrapper.tBalance('0x403') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.tBalance['0x403'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x403') \u21aa '5'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.assetBalance['0x403'] \u21aa '5'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='1') \u21aa '0'</message><child><message>Wrapper.balanceOf('0x403') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.balanceOf['0x403'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '3'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '1'</message><child><message>s \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '1'</message><child><message>Wrapper.totalVaultShares() \u21aa '0'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '3'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x5a34a38fc00a0000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x14d1120d7b160000'</message><child><message>Wrapper.tBalance(a) \u21aa '1'</message></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x4563918244f40000'</message><child><message>Wrapper.assetBalance(a) \u21aa '5'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0'</message></child><child><message>Wrapper.rate() \u21aa '0x14d1120d7b160000'</message></child></child></child></child></child><child><message>accountValue(ea.msg.sender) <= before \u21aa 'false'</message><child><message>accountValue(ea.msg.sender) \u21aa '0x5a34a38fc00a0000'</message></child><child><message>before \u21aa '0x53444835ec580000'</message></child></child></child></counterexample>"
+  },
+  {
+   "rule": "sandwichVictimWrap",
+   "method": null,
+   "output_file": "rule_output_19.json",
+   "counterexample": "<counterexample><assert>sandwich around a victim wrap was profit...</assert><source>certora/specs/share-accounting.spec:416</source><message>sandwichVictimWrap()</message><child><message>rule parameters setup</message></child><child><message>sandwichSetup(ea, ev)</message><child><message>sandwichSetup()</message><child><message>require ea.msg.sender != ev.msg.sender</message></child><child><message>require ea.msg.sender != currentContract && ev.msg.sender != currentContract</message></child><child><message>requireReachable2(ea.msg.sender, ev.msg.sender)</message><child><message>requireReachable2(a='0x7fffffffffffffffffffffffffffffffffffffff', b='0x400000000000000000000000000000000000003c')</message><child><message>requireReachable(a)</message><child><message>requireReachable(u='0x7fffffffffffffffffffffffffffffffffffffff')</message><child><message>requireDeploymentParametersSane()</message><child><message>requireDeploymentParametersSane()</message><child><message>require currentContract.rate > 0 && currentContract.virtualShares >= 1</message></child></child></child><child><message>requireInvariant totalSupplyEqualsSumOfBalances()</message></child><child><message>requireInvariant shareBalanceMirror(u)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(u)</message></child><child><message>requireInvariant wrapperHoldsNoOwnShares()</message></child></child></child><child><message>requireInvariant shareBalanceMirror(b)</message></child><child><message>requireInvariant balanceAtMostTotalSupply(b)</message></child></child></child></child></child><child><message>before = accountValue(ea.msg.sender)</message><child><message>accountValue(a='0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x4c000000000000000000000000000000000000000000000003782dace9d8ffff8000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x97fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4dffff'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x97fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4dffff'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='0') \u21aa '0'</message><child><message>Wrapper.balanceOf('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '3'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '0'</message><child><message>s \u21aa '0'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '2^255'</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '3'</message><child><message>Wrapper.totalSupply() \u21aa '1'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x4c000000000000000000000000000000000000000000000003782dace9d8ffff8000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x4bfffffffffffffffffffffffffffffffffffffffffffffffc87d2531626ffff8000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance(a) \u21aa '0x97fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4dffff'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x6f05b59d3b200000000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.assetBalance(a) \u21aa '2^255'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child></child></child></child></child><child><message>frontRun(ea, kind, amount)</message><child><message>frontRun(kind='0', amount='0x2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')</message><child><message>if (kind == 0)</message><child><message>kind == 0 \u21aa 'true'</message><child><message>kind \u21aa '0'</message></child><child><message>0</message></child></child><child><message>THEN branch</message><child><message>Wrapper.wrap(ea, amount)</message><child><message>Wrapper.wrap(tTokens='0x2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff') \u21aa '1'</message><child><message>sender: '0x7fffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='0x2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff') \u21aa '1'</message><child><message>Wrapper.totalVaultShares() \u21aa '2^255 - 1'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child></child><child><message>shares  \u21aa  '1'</message></child><child><message>Load from Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x97fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4dffff'</message></child><child><message>Store at Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '2^255 - 1'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0xaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x7fffffffffffffffffffffffffffffffffffffff</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '2'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '1'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>Wrapper.wrap(ev, t)</message><child><message>Wrapper.wrap(tTokens='2^252 + 1') \u21aa '0'</message><child><message>sender: '0x400000000000000000000000000000000000003c'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Store at: sender.balance \u21aa 'MAX_UINT256'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewWrap(tTokens='2^252 + 1') \u21aa '0'</message><child><message>Wrapper.totalVaultShares() \u21aa '0xaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe'</message></child></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child></child><child><message>shares  \u21aa  '0'</message></child><child><message>Load from Wrapper.tBalance['0x400000000000000000000000000000000000003c'] \u21aa '0x77fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0001'</message></child><child><message>Store at Wrapper.tBalance['0x400000000000000000000000000000000000003c'] \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>Load from Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '0'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x400000000000000000000000000000000000003c</message></child><child><message>newBalance = 0x0</message></child></child><child><message>Sum of balanceGhost['*'] = '2'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x400000000000000000000000000000000000003c'] \u21aa '0'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child></child><child><message>backRun(ea, useRedeem, back)</message><child><message>backRun(useRedeem='false', shares='0')</message><child><message>if (useRedeem)</message><child><message>useRedeem \u21aa 'false'</message></child><child><message>ELSE branch</message><child><message>Wrapper.unwrap(ea, shares)</message><child><message>Wrapper.unwrap(shares='0') \u21aa '0'</message><child><message>sender: '0x7fffffffffffffffffffffffffffffffffffffff'; receiver: 'Wrapper'; transferred amount: '0'</message><child><message>Load from: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Store at: sender.balance \u21aa '0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80f'</message></child><child><message>Load from: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child><child><message>Store at: receiver.balance \u21aa '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffee01'</message></child></child><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.previewUnwrap(shares='0') \u21aa '0'</message><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child></child></child><child><message>tTokens  \u21aa  '0'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '1'</message></child><child><message>Apply hook store Wrapper.balanceOf[KEY address a] := newBalance</message><child><message>With parameters:</message><child><message>a = 0x7fffffffffffffffffffffffffffffffffffffff</message></child><child><message>newBalance = 0x1</message></child></child><child><message>Sum of balanceGhost['*'] = '2'</message></child><child><message>Ghost assignment: ... = '...'</message></child></child><child><message>Store at Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '1'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Store at Wrapper.totalSupply \u21aa '2'</message></child><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>Store at Wrapper.tBalance['Wrapper'] \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>Load from Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>Store at Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>Return</message></child></child></child></child></child></child></child><child><message>assert accountValue(ea.msg.sender) <= before</message><child><message>accountValue(a='0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x4c000000000000000000000000000000000000000000000003782dace9d900000000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.tBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>Return</message></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.assetBalance('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.assetBalance['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>Wrapper.SCALE() \u21aa '0xde0b6b3a7640000'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>unwrapValue(s='1') \u21aa '0x3000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.balanceOf('0x7fffffffffffffffffffffffffffffffffffffff') \u21aa '1'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.balanceOf['0x7fffffffffffffffffffffffffffffffffffffff'] \u21aa '1'</message></child><child><message>Return</message></child></child><child><message>Wrapper.totalVaultShares() \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Wrapper.totalVaultShares() \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message><child><message>Load from Wrapper.tBalance['Wrapper'] \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child></child><child><message>Return</message></child></child><child><message>Wrapper.totalSupply() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Load from Wrapper.totalSupply \u21aa '2'</message></child><child><message>Return</message></child></child><child><message>Wrapper.virtualShares() \u21aa '2'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>assertNot ((Wrapper.totalSupply() + Wrapper.virtualShares()) == 0)</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() == 0 \u21aa 'false'</message><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '4'</message><child><message>Wrapper.totalSupply() \u21aa '2'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child><child><message>0</message></child></child></child><child><message>return s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares())</message><child><message>s * (Wrapper.totalVaultShares() + 1) / (Wrapper.totalSupply() + Wrapper.virtualShares()) \u21aa '0x3000000000000000000000000000000000000000000000000000000000000000'</message><child><message>s * (Wrapper.totalVaultShares() + 1) \u21aa '0xc000000000000000000000000000000000000000000000000000000000000000'</message><child><message>s \u21aa '1'</message></child><child><message>Wrapper.totalVaultShares() + 1 \u21aa '0xc000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.totalVaultShares() \u21aa '0xbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'</message></child><child><message>1</message></child></child></child><child><message>Wrapper.totalSupply() + Wrapper.virtualShares() \u21aa '4'</message><child><message>Wrapper.totalSupply() \u21aa '2'</message></child><child><message>Wrapper.virtualShares() \u21aa '2'</message></child></child></child></child></child><child><message>Wrapper.rate() \u21aa '2^255'</message><child><message>Load from Wrapper.[raw storage address] 'Wrapper' \u21aa '2^255'</message></child><child><message>Return</message></child></child><child><message>return Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate()</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() + Wrapper.assetBalance(a) * Wrapper.SCALE() + unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x4c000000000000000000000000000000000000000000000003782dace9d900000000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance(a) * Wrapper.rate() \u21aa '0x33fffffffffffffffffffffffffffffffffffffffffffffffc87d253162700000000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.tBalance(a) \u21aa '0x67fffffffffffffffffffffffffffffffffffffffffffffff90fa4a62c4e0000'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child><child><message>Wrapper.assetBalance(a) * Wrapper.SCALE() \u21aa '0x6f05b59d3b200000000000000000000000000000000000000000000000000000000000000000000'</message><child><message>Wrapper.assetBalance(a) \u21aa '2^255'</message></child><child><message>Wrapper.SCALE()</message></child></child><child><message>unwrapValue(Wrapper.balanceOf(a)) * Wrapper.rate() \u21aa '0x18000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'</message><child><message>unwrapValue(Wrapper.balanceOf(a)) \u21aa '0x3000000000000000000000000000000000000000000000000000000000000000'</message></child><child><message>Wrapper.rate() \u21aa '2^255'</message></child></child></child></child></child><child><message>accountValue(ea.msg.sender) <= before \u21aa 'false'</message><child><message>accountValue(ea.msg.sender) \u21aa '0x4c000000000000000000000000000000000000000000000003782dace9d900000000000000000000000000000000000000000000000000000000000000000000'</message></child><child><message>before \u21aa '0x4c000000000000000000000000000000000000000000000003782dace9d8ffff8000000000000000000000000000000000000000000000000000000000000000'</message></child></child></child></counterexample>"
+  }
+ ],
+ "report": {
+  "job_url": "https://prover.certora.com/output/4881420/470513414b7548b1b2954bc5d4e5c9be",
+  "duration": 697.536,
+  "job_status": "SUCCEEDED",
+  "calls": {
+   "unresolved": [],
+   "resolved": []
+  },
+  "rules": {
+   "timeout": [
+    {
+     "rule_name": "sandwichFromNoSharesRedeem",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesRedeem",
+     "status": "TIMEOUT",
+     "node_type": "ROOT",
+     "ui_id": 6,
+     "output_files": [
+      "rule_output_26.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 376,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 491
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesRedeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesUnwrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesUnwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesUnwrap",
+     "status": "TIMEOUT",
+     "node_type": "ROOT",
+     "ui_id": 10,
+     "output_files": [
+      "rule_output_21.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 675,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 480
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesUnwrap"
+     ]
+    }
+   ],
+   "error": [],
+   "violated": [
+    {
+     "rule_name": "donationCannotZeroDeposit",
+     "method_name": null,
+     "rule_id": "donationCannotZeroDeposit",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "donationCannotZeroDeposit",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 13,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 537
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroDeposit"
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroDeposit",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "victim's deposit succeeded but minted ze...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 45,
+     "output_files": [
+      "rule_output_15.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 543
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroDeposit",
+      "victim's deposit succeeded but minted ze..."
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroDepositFromEmpty",
+     "method_name": null,
+     "rule_id": "donationCannotZeroDepositFromEmpty",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "donationCannotZeroDepositFromEmpty",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 14,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 559
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroDepositFromEmpty"
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroDepositFromEmpty",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "victim's deposit succeeded but minted ze...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 46,
+     "output_files": [
+      "rule_output_18.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 566
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroDepositFromEmpty",
+      "victim's deposit succeeded but minted ze..."
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroWrap",
+     "method_name": null,
+     "rule_id": "donationCannotZeroWrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "donationCannotZeroWrap",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 15,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 527
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroWrap"
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroWrap",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "victim's wrap succeeded but minted zero ...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 44,
+     "output_files": [
+      "rule_output_16.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 533
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroWrap",
+      "victim's wrap succeeded but minted zero ..."
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroWrapFromEmpty",
+     "method_name": null,
+     "rule_id": "donationCannotZeroWrapFromEmpty",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "donationCannotZeroWrapFromEmpty",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 2,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 548
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroWrapFromEmpty"
+     ]
+    },
+    {
+     "rule_name": "donationCannotZeroWrapFromEmpty",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "victim's wrap succeeded but minted zero ...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 47,
+     "output_files": [
+      "rule_output_17.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 6,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 555
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "donationCannotZeroWrapFromEmpty",
+      "victim's wrap succeeded but minted zero ..."
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesDeposit",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesDeposit",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesDeposit",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 5,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 32,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 469
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesDeposit"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesDeposit",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwich from zero shares around a victi...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 50,
+     "output_files": [
+      "rule_output_25.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 32,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 476
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesDeposit",
+      "sandwich from zero shares around a victi..."
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesWrap",
+     "method_name": null,
+     "rule_id": "sandwichFromNoSharesWrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichFromNoSharesWrap",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 9,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 33,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 458
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesWrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichFromNoSharesWrap",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwich from zero shares around a victi...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 51,
+     "output_files": [
+      "rule_output_22.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 33,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 465
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichFromNoSharesWrap",
+      "sandwich from zero shares around a victi..."
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimDeposit",
+     "method_name": null,
+     "rule_id": "sandwichVictimDeposit",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichVictimDeposit",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 8,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 83,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 426
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimDeposit"
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimDeposit",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwich around a victim deposit was pro...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 53,
+     "output_files": [
+      "rule_output_24.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 83,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 432
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimDeposit",
+      "sandwich around a victim deposit was pro..."
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimRedeem",
+     "method_name": null,
+     "rule_id": "sandwichVictimRedeem",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichVictimRedeem",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 4,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 32,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 446
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimRedeem"
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimRedeem",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwich around a victim redeem was prof...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 49,
+     "output_files": [
+      "rule_output_20.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 32,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 452
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimRedeem",
+      "sandwich around a victim redeem was prof..."
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimUnwrap",
+     "method_name": null,
+     "rule_id": "sandwichVictimUnwrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichVictimUnwrap",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 1,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 25,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 436
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimUnwrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimUnwrap",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwich around a victim unwrap was prof...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 48,
+     "output_files": [
+      "rule_output_23.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 25,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 442
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimUnwrap",
+      "sandwich around a victim unwrap was prof..."
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimWrap",
+     "method_name": null,
+     "rule_id": "sandwichVictimWrap",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwichVictimWrap",
+     "status": "VIOLATED",
+     "node_type": "ROOT",
+     "ui_id": 3,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 81,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 416
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimWrap"
+     ]
+    },
+    {
+     "rule_name": "sandwichVictimWrap",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sandwich around a victim wrap was profit...",
+     "status": "VIOLATED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 52,
+     "output_files": [
+      "rule_output_19.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 81,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 422
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "sandwichVictimWrap",
+      "sandwich around a victim wrap was profit..."
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "envfreeFuncsStaticCheck",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 12,
+     "output_files": [],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": null,
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewWrap(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewWrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 16,
+     "output_files": [
+      "rule_output_2.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 15
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewWrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewRedeem(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewRedeem(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 17,
+     "output_files": [
+      "rule_output_1.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 18
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewRedeem(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-SCALE()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "SCALE()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 18,
+     "output_files": [
+      "rule_output_3.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "SCALE()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-tBalance(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "tBalance(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 19,
+     "output_files": [
+      "rule_output_5.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 13
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "tBalance(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-virtualShares()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "virtualShares()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 20,
+     "output_files": [
+      "rule_output_4.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 11
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "virtualShares()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewUnwrap(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewUnwrap(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 21,
+     "output_files": [
+      "rule_output_6.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 16
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewUnwrap(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-rate()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rate()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 22,
+     "output_files": [
+      "rule_output_7.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 10
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "rate()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalVaultShares()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalVaultShares()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 23,
+     "output_files": [
+      "rule_output_8.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 12
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalVaultShares()"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-balanceOf(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "balanceOf(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 24,
+     "output_files": [
+      "rule_output_9.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 9
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "balanceOf(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-previewDeposit(uint256)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewDeposit(uint256)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 25,
+     "output_files": [
+      "rule_output_12.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 17
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "previewDeposit(uint256)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-assetBalance(address)",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "assetBalance(address)",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 26,
+     "output_files": [
+      "rule_output_10.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 14
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "assetBalance(address)"
+     ]
+    },
+    {
+     "rule_name": "envfreeFuncsStaticCheck",
+     "method_name": null,
+     "rule_id": "envfreeFuncsStaticCheck-totalSupply()",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "totalSupply()",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 27,
+     "output_files": [
+      "rule_output_11.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 0,
+     "jump_to_definition": {
+      "file": "certora/specs/invariants.spec",
+      "line": 8
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "envfreeFuncsStaticCheck",
+      "totalSupply()"
+     ]
+    },
+    {
+     "rule_name": "previewRedeemIsLowerBound",
+     "method_name": null,
+     "rule_id": "previewRedeemIsLowerBound",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewRedeemIsLowerBound",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 11,
+     "output_files": [
+      "rule_output_13.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 389
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "previewRedeemIsLowerBound"
+     ]
+    },
+    {
+     "rule_name": "previewRedeemIsLowerBound",
+     "method_name": null,
+     "rule_id": "previewRedeemIsLowerBound-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 29,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 389
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "previewRedeemIsLowerBound",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "previewRedeemIsLowerBound",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule previewRedeemIsLow...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 43,
+     "output_files": [
+      "rule_output_28.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 389
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "previewRedeemIsLowerBound",
+      "rule_not_vacuous",
+      "sanity check for rule previewRedeemIsLow..."
+     ]
+    },
+    {
+     "rule_name": "previewUnwrapIsLowerBound",
+     "method_name": null,
+     "rule_id": "previewUnwrapIsLowerBound",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "previewUnwrapIsLowerBound",
+     "status": "VERIFIED",
+     "node_type": "ROOT",
+     "ui_id": 7,
+     "output_files": [
+      "rule_output_14.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 4,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 377
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "previewUnwrapIsLowerBound"
+     ]
+    },
+    {
+     "rule_name": "previewUnwrapIsLowerBound",
+     "method_name": null,
+     "rule_id": "previewUnwrapIsLowerBound-rule_not_vacuous",
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "rule_not_vacuous",
+     "status": "VERIFIED",
+     "node_type": "SANITY",
+     "ui_id": 28,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 377
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "previewUnwrapIsLowerBound",
+      "rule_not_vacuous"
+     ]
+    },
+    {
+     "rule_name": "previewUnwrapIsLowerBound",
+     "method_name": null,
+     "rule_id": null,
+     "contract_name": null,
+     "method_only": null,
+     "assert_message": "sanity check for rule previewUnwrapIsLow...",
+     "status": "VERIFIED",
+     "node_type": "VIOLATED_ASSERT",
+     "ui_id": 42,
+     "output_files": [
+      "rule_output_27.json"
+     ],
+     "debug_trace_file": null,
+     "duration": 1,
+     "jump_to_definition": {
+      "file": "certora/specs/share-accounting.spec",
+      "line": 377
+     },
+     "assert_type": "unknown",
+     "notifications": [],
+     "rule_context": [
+      "previewUnwrapIsLowerBound",
+      "rule_not_vacuous",
+      "sanity check for rule previewUnwrapIsLow..."
+     ]
+    }
+   ],
+   "other": []
+  },
+  "alerts_by_type": {
+   "CVL": [
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file share-accounting.spec:161:5: unwrap is called with `@withrevert`, it's return values [out] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/share-accounting.spec",
+      "start": {
+       "line": 161,
+       "col": 5
+      },
+      "end": {
+       "line": 161,
+       "col": 43
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "14/12/2026-13:34:14:468"
+    },
+    {
+     "type": "CVL",
+     "message": "Syntax warning in spec file share-accounting.spec:176:5: unwrap is called with `@withrevert`, it's return values [out] are undefined if this call reverts. Make sure to check that `!lastReverted` before using them",
+     "severity": "WARNING",
+     "jumpToDefinition": {
+      "file": "certora/specs/share-accounting.spec",
+      "start": {
+       "line": 176,
+       "col": 5
+      },
+      "end": {
+       "line": 176,
+       "col": 43
+      }
+     },
+     "hint": null,
+     "url": "https://docs.certora.com/en/latest/docs/cvl/overview.html",
+     "timeStamp": "14/12/2026-13:34:14:476"
+    }
+   ]
+  }
+ }
+}

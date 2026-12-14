@@ -1,0 +1,26 @@
+{
+  "component": {
+    "name": "Structural invariants",
+    "description": "Sane-state facts about the share ledger and deployment parameters that rule out infeasible starting states such as share balances that do not add up to totalSupply or a zero market rate."
+  },
+  "properties": [
+    {
+      "id": "total_supply_equals_sum_of_balances",
+      "sort": "invariant",
+      "description": "totalSupply equals the sum of balanceOf over all addresses (hence every single balance is at most totalSupply).",
+      "source": "added"
+    },
+    {
+      "id": "deployment_parameters_sane",
+      "sort": "invariant",
+      "description": "Under the deployer's stated assumption (constructor called with _rate > 0 and _virtualShares >= 1), rate > 0 and virtualShares >= 1 hold in every state, so no preview or conversion divides by zero.",
+      "source": "added"
+    },
+    {
+      "id": "wrapper_holds_no_own_shares",
+      "sort": "invariant",
+      "description": "balanceOf[address(this)] == 0: the wrapper never holds its own shares, so all of totalSupply is owned by external holders and counts against the backing.",
+      "source": "added"
+    }
+  ]
+}

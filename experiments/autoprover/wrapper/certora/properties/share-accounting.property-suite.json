@@ -1,0 +1,62 @@
+{
+  "component": {
+    "name": "Share accounting",
+    "description": "Prices shares against the backing and mints/burns them when users wrap, unwrap, deposit or redeem."
+  },
+  "properties": [
+    {
+      "id": "all_shares_are_backed",
+      "sort": "invariant",
+      "description": "The wrapper is solvent: the tTokens owed to all outstanding shares, previewUnwrap(totalSupply), never exceed the backing totalVaultShares() = tBalance[address(this)].",
+      "source": "added"
+    },
+    {
+      "id": "share_price_never_decreases",
+      "sort": "safety_property",
+      "description": "No call to any external method (by any caller, with any arguments) decreases the backing per share: for pre-state (S, V) and post-state (S', V'), (V'+1)*(S+virtualShares) >= (V+1)*(S'+virtualShares). Existing holders are never diluted by another user's wrap, unwrap, deposit, redeem or tToken transfer; rounding always favors the remaining holders.",
+      "source": "added"
+    },
+    {
+      "id": "round_trip_never_profits",
+      "sort": "safety_property",
+      "description": "Entering and immediately exiting never returns more than was put in, on every entry/exit path: wrap(t) then unwrap(all minted shares) returns <= t tTokens; deposit(a) then redeem(all minted shares) returns <= a assets; deposit(a) then unwrap(all minted shares) returns <= floor(a*1e18/rate) tTokens; wrap(t) then redeem(all minted shares) returns <= floor(t*rate/1e18) assets; and unwrap(s) then wrap(all returned tTokens) mints <= s shares.",
+      "source": "added"
+    },
+    {
+      "id": "depositor_loss_bounded_by_rounding",
+      "sort": "safety_property",
+      "description": "A depositor gets shares proportional to its contribution: immediately after wrap(t) (or deposit(a), with t = the tTokens it adds to the backing), the minted shares can be unwrapped for at least t minus the value of one share at the post-call price minus one tToken, i.e. the depositor loses at most rounding.",
+      "source": "added"
+    },
+    {
+      "id": "holder_can_always_exit",
+      "sort": "safety_property",
+      "description": "In every reachable state, a holder u with balanceOf[u] >= s can call unwrap(s) and redeem(s) without reverting (msg.value == 0, excluding only an overflow of u's own tBalance/assetBalance credit); no prior sequence of calls by other actors can make such an exit revert.",
+      "source": "added"
+    },
+    {
+      "id": "share_operations_only_affect_caller",
+      "sort": "safety_property",
+      "description": "wrap, unwrap, deposit and redeem change balanceOf, tBalance and assetBalance only for msg.sender and (for tBalance) address(this); every other account's shares, tTokens and assets are unchanged.",
+      "source": "added"
+    },
+    {
+      "id": "previews_match_execution",
+      "sort": "safety_property",
+      "description": "In the same pre-state, wrap(t), deposit(a), unwrap(s) and redeem(s) return (and mint/pay) at least what previewWrap(t), previewDeposit(a), previewUnwrap(s) and previewRedeem(s) report, so the previews are a reliable lower-bound quote for integrators.",
+      "source": "added"
+    },
+    {
+      "id": "sandwich_is_unprofitable",
+      "sort": "attack_vector",
+      "description": "An attacker that runs any wrap/deposit/transferTokens-to-wrapper call immediately before a victim's wrap, deposit, unwrap or redeem and an unwrap/redeem of its shares immediately after cannot end with more value (tTokens plus assets valued at the fixed rate, plus remaining shares' redeemable value) than it started with. Formalized so that VERIFIED means no profitable sequence exists.",
+      "source": "added"
+    },
+    {
+      "id": "donation_cannot_zero_a_deposit",
+      "sort": "attack_vector",
+      "description": "Starting from any state (in particular the empty state totalSupply == 0, tBalance[address(this)] == 0), no actor can, by wrapping and/or transferring tTokens directly to the wrapper before a victim's wrap(t) or deposit(a) that adds t > 0 tTokens to the backing, make the victim's call succeed while minting zero shares (silently donating the victim's funds). VERIFIED means the first-depositor inflation/donation grief is impossible.",
+      "source": "added"
+    }
+  ]
+}

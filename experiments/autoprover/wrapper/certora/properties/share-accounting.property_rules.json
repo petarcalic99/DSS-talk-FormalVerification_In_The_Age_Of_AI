@@ -1,0 +1,307 @@
+{
+  "unit": "share-accounting",
+  "round": 3,
+  "status": "ACCEPTED",
+  "closing_note": "ACCEPTED by the judge in round 3 on the final full run 7 (p1 8365d721..., p2 7e7b06d4...), after REJECT in rounds 1 and 2. Judge note: the run-7 sandwichVictimDeposit witness is passive accrual (the victim's deposit mints 0 even without the donation), not a donation-caused zero mint.",
+  "spec": "certora/specs/share-accounting.spec",
+  "final_full_run": {
+    "run": 7,
+    "parts": {
+      "p1": "https://prover.certora.com/output/4881420/8365d7214c0b4d5993fe612fb5fc870e",
+      "p2": "https://prover.certora.com/output/4881420/7e7b06d4a4e5425d9c9dde985e569b86"
+    },
+    "note": "Same per-rule statuses as run 6. Round-3 spec edits touch only othersCannotBlock* (comment on conservation + require that u and eo are not the wrapper). All other rules are textually unchanged, so run-6 witnesses quoted below remain witnesses of the same rules; run 7 re-confirms every violation."
+  },
+  "earlier_runs_round2": {
+    "run4_full": [
+      "https://prover.certora.com/output/4881420/16e24f8c96ed4dbf9b0fd4f6dfcb7486",
+      "https://prover.certora.com/output/4881420/b4acce160d0c4252bef6fe35aa382bf1",
+      "https://prover.certora.com/output/4881420/37490660ef98409fbcc4a8e0774e0d6f"
+    ],
+    "run5_exit_sandwich_retry": "https://prover.certora.com/output/4881420/48d75ee6a3684f2abfea2b9e505b257f",
+    "run6_full": [
+      "https://prover.certora.com/output/4881420/a15a5edfea564f6eb6ac554d57199869",
+      "https://prover.certora.com/output/4881420/8a70db554302428ba2af5d58c5771b34"
+    ]
+  },
+  "modelling_decision": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+  "invariants_relied_on": {
+    "certora/specs/invariants.spec": [
+      "requireDeploymentParametersSane() (CVL function: rule deploymentParametersSane + deployer premise)",
+      "totalSupplyEqualsSumOfBalances",
+      "shareBalanceMirror",
+      "balanceAtMostTotalSupply",
+      "wrapperHoldsNoOwnShares"
+    ],
+    "md5_at_final_run": "84de6bbbc3d9b1cff542e2e3115ed2ae"
+  },
+  "trust_assumptions": [
+    "requireTTokenConservation (in requireReachable/requireReachable2): tBalance of the involved accounts + wrapper <= 2^256-1 (funded-ledger model, not a proven invariant)",
+    "msg.sender != address(this) where noted (Wrapper makes no external calls)"
+  ],
+  "properties": {
+    "all_shares_are_backed": {
+      "rules": {
+        "allSharesAreBacked": "VERIFIED"
+      },
+      "formalized": true,
+      "note": "The overflow-free form is a tautology given vs>=1 (flagged by rule_sanity, round 1 run 2); not kept."
+    },
+    "share_price_never_decreases": {
+      "rules": {
+        "sharePriceNeverDecreases": "VERIFIED"
+      },
+      "formalized": true
+    },
+    "round_trip_never_profits": {
+      "clauses": {
+        "1": {
+          "text": "wrap(t) then unwrap(all minted shares) returns <= t tTokens",
+          "rules": {
+            "roundTripWrapUnwrap": "VERIFIED"
+          }
+        },
+        "2": {
+          "text": "deposit(a) then redeem(all minted shares) returns <= a assets",
+          "rules": {
+            "roundTripDepositRedeem": "VERIFIED"
+          }
+        },
+        "3": {
+          "text": "deposit(a) then unwrap(all minted shares) returns <= floor(a*1e18/rate) tTokens",
+          "rules": {
+            "roundTripDepositUnwrap": "VERIFIED"
+          }
+        },
+        "4": {
+          "text": "wrap(t) then redeem(all minted shares) returns <= floor(t*rate/1e18) assets",
+          "rules": {
+            "roundTripWrapRedeem": "VERIFIED"
+          }
+        },
+        "5": {
+          "text": "unwrap(s) then wrap(all returned tTokens) mints <= s shares",
+          "rules": {
+            "roundTripUnwrapWrap": "VERIFIED"
+          }
+        }
+      },
+      "formalized": true
+    },
+    "depositor_loss_bounded_by_rounding": {
+      "clauses": {
+        "1": {
+          "text": "immediately after wrap(t) (or deposit(a), with t = the tTokens it adds to the backing), the minted shares can be unwrapped for at least t minus the value of one share at the post-call price minus one tToken",
+          "rules": {
+            "depositorLossBoundedWrap": "VERIFIED",
+            "depositorLossBoundedDeposit": "VERIFIED",
+            "depositorCanUnwrapMintedWrap": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F3: exit blocked by intermediate-arithmetic overflow (V+1, s*(V+1), S+vs or tt*rate >= 2^256; no mulDiv). Low severity: needs totals near 2^256, products >= 2^256 or extreme deployer vs/rate.",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Caller holds 10 tTokens; S=0, V=0, vs=2^252: wrap(8) mints 8*2^252 = 2^255 shares; unwrap(2^255) reverts on 2^255*(8+1) >= 2^256."
+            },
+            "depositorCanUnwrapMintedDeposit": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F3: exit blocked by intermediate-arithmetic overflow (V+1, s*(V+1), S+vs or tt*rate >= 2^256; no mulDiv). Low severity: needs totals near 2^256, products >= 2^256 or extreme deployer vs/rate.",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Caller holds 7 tTokens; S=2^255-1, V=0, vs=1: deposit(8 assets) adds 1 tToken and mints 2^255 shares (S'=2^256-1); unwrap(2^255) reverts on S'+vs = 2^256."
+            }
+          }
+        }
+      },
+      "formalized": true,
+      "note": "Both rules now requireReachable(e.msg.sender) (judge round 1 item 3). Value bound VERIFIED; the non-revert part fails only by overflow."
+    },
+    "holder_can_always_exit": {
+      "clauses": {
+        "1": {
+          "text": "In every reachable state, a holder u with balanceOf[u] >= s can call unwrap(s) and redeem(s) without reverting (msg.value == 0, excluding only an overflow of u's own tBalance/assetBalance credit)",
+          "rules": {
+            "holderCanAlwaysUnwrap": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F3: exit blocked by intermediate-arithmetic overflow (V+1, s*(V+1), S+vs or tt*rate >= 2^256; no mulDiv). Low severity: needs totals near 2^256, products >= 2^256 or extreme deployer vs/rate.",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "V=2^255, S=2^255, vs=2, u holds 2^255-1 shares and 9 tTokens: unwrap(15) reverts on 15*(2^255+1)."
+            },
+            "holderCanAlwaysRedeem": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F3: exit blocked by intermediate-arithmetic overflow (V+1, s*(V+1), S+vs or tt*rate >= 2^256; no mulDiv). Low severity: needs totals near 2^256, products >= 2^256 or extreme deployer vs/rate.",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "S=150, vs~2^193, V~2^255.7, rate=2: redeem(15) reverts on intermediate overflow."
+            }
+          }
+        },
+        "2": {
+          "text": "no prior sequence of calls by other actors can make such an exit revert",
+          "rules": {
+            "othersCannotBlockUnwrap": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F3: exit blocked by intermediate-arithmetic overflow (V+1, s*(V+1), S+vs or tt*rate >= 2^256; no mulDiv). Low severity: needs totals near 2^256, products >= 2^256 or extreme deployer vs/rate.",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Conserving witness: S=0, vs=1, V=2^256-1-204, another actor holds the remaining 204 tTokens and wraps all 204 (mints 0): V=2^256-1, after which every unwrap (even unwrap(0)) reverts on V+1 -- permanent. Also via transferTokens (donation) and deposit.",
+              "note": "Run 6 instance othersCannotBlockUnwrap/wrap used the wrapper as u (impossible). Round 3 adds require u != wrapper && eo != wrapper; run 7 instances use ordinary accounts, e.g. /wrap: u=0xa180 holds 5 shares, another actor 0xc100 wraps 165 tTokens raising S to ~0xfffe..0 so S+vs overflows and u's unwrap(5) reverts."
+            },
+            "othersCannotBlockRedeem": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F3: exit blocked by intermediate-arithmetic overflow (V+1, s*(V+1), S+vs or tt*rate >= 2^256; no mulDiv). Low severity: needs totals near 2^256, products >= 2^256 or extreme deployer vs/rate.",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Conserving witness: V=2^256-2, another actor deposit(420) adds 1 tToken -> V=2^256-1; redeem reverts on V+1. Also via transferTokens, wrap, unwrap, redeem (raising owed tt so tt*rate overflows with rate ~2^255).",
+              "note": "Run 6 instance othersCannotBlockRedeem/deposit used the wrapper as eo (impossible). Excluded in round 3; run 7 instances use ordinary accounts (e.g. /deposit: another actor 0xc100's deposit raises S to 0xa8..0 with vs = 0x78..02, so S+vs passes 2^256 and u=0xa180's redeem(8) reverts). F3 stands on these and on the hand witness."
+            }
+          }
+        }
+      },
+      "narrower_records": {
+        "holderUnwrapRevertsOnlyOnOverflow": "VERIFIED (narrower; also excludes intermediate overflow; not counted as formalizing)",
+        "holderRedeemRevertsOnlyOnOverflow": "VERIFIED (narrower, same)"
+      },
+      "formalized": true,
+      "note": "Clause 2 by one arbitrary prior call from an arbitrary reachable state; induction argument in the commentary."
+    },
+    "share_operations_only_affect_caller": {
+      "rules": {
+        "shareOperationsOnlyAffectCaller": "VERIFIED"
+      },
+      "formalized": true
+    },
+    "previews_match_execution": {
+      "clauses": {
+        "1": {
+          "text": "wrap(t) returns (and mints) at least previewWrap(t)",
+          "rules": {
+            "previewWrapMatches": "VERIFIED (equality, both sides)"
+          }
+        },
+        "2": {
+          "text": "deposit(a) returns (and mints) at least previewDeposit(a)",
+          "rules": {
+            "previewDepositMatches": "VERIFIED (equality)"
+          }
+        },
+        "3": {
+          "text": "unwrap(s) returns (and pays) at least previewUnwrap(s)",
+          "rules": {
+            "previewUnwrapMatches": "VERIFIED (equality)"
+          }
+        },
+        "4": {
+          "text": "redeem(s) returns (and pays) at least previewRedeem(s)",
+          "rules": {
+            "previewRedeemMatches": "VERIFIED (equality)"
+          }
+        }
+      },
+      "formalized": true
+    },
+    "sandwich_is_unprofitable": {
+      "clauses": {
+        "1": {
+          "text": "... a victim's wrap ...",
+          "rules": {
+            "sandwichVictimWrap": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING (strict wording) - passive rounding accrual, not a sandwich exploit",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "S=2, vs=1, V=1.5e18, rate=2; attacker holds 2 shares; front run deposit(1 asset) mints 0 (a loss); victim's wrap mints 4 with rounding toward holders; back run unwrap(0). Gain = rounding accruing to pre-held shares, as share_price_never_decreases requires."
+            }
+          }
+        },
+        "2": {
+          "text": "... a victim's deposit ...",
+          "rules": {
+            "sandwichVictimDeposit": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING (strict wording) - passive rounding accrual to pre-held shares; front run a no-op or loss",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Run 6: front run wrap(0) (no-op), back run redeem(0) (no-op); the victim's deposit adds 1 tToken and mints 1, and the floored value of the attacker's pre-held shares rises by 1 - passive accrual to shares already held. Run 7 instance: the attacker holds ~86% of the supply at V = 2^256-9 and donates 5 tTokens; the victim's deposit then mints 0, so the remainder again accrues to the pre-held shares."
+            }
+          }
+        },
+        "3": {
+          "text": "... a victim's unwrap ...",
+          "rules": {
+            "sandwichVictimUnwrap": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING (strict wording) - passive rounding accrual (tToken floor in previewUnwrap)",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "S=6, V=4, vs=1; attacker holds 4 shares; front deposit(2 assets) mints 0 (loss); victim unwrap(2) gets floor(2*5/7)=1; attacker unwrap(3) gets 2 and keeps 1 share."
+            }
+          }
+        },
+        "4": {
+          "text": "... a victim's redeem ...",
+          "rules": {
+            "sandwichVictimRedeem": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING (strict wording) - passive rounding accrual (tToken floor in previewUnwrap)",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "S=17, V=4, vs=1, rate=1; attacker holds 7 shares; front wrap(0) no-op; victim redeem(5): tt=floor(5*5/18)=1 (assets floor(1*1/1e18)=0); attacker's 6 remaining shares + redeem(1) gain from the floored tTokens left behind."
+            }
+          }
+        }
+      },
+      "narrower_records": {
+        "sandwichFromNoSharesWrap": {
+          "status": "VIOLATED",
+          "expected_to_fail": "FINDING - genuine entry-side sandwich: just-in-time capture of the victim's under-mint rounding remainder (at most about one share's value, large only when the share price is inflated, e.g. by a donation). F1's zero mint is the extreme case; a shares > 0 check alone would not prevent it.",
+          "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+          "witness": "Run 6 (zero-mint extreme case): S=0, vs=2, V~2.08e17; attacker wraps 2.5e17+1 -> 2 shares; victim's wrap of ~5.73e16 computes 0.5 -> 0 shares; attacker unwraps 2 for ~2.578e17."
+        },
+        "sandwichFromNoSharesDeposit": {
+          "status": "VIOLATED",
+          "expected_to_fail": "FINDING - genuine entry-side sandwich: just-in-time capture of the victim's under-mint rounding remainder (at most about one share's value, large only when the share price is inflated, e.g. by a donation). F1's zero mint is the extreme case; a shares > 0 check alone would not prevent it.",
+          "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+          "witness": "Run 6: attacker (0 shares) enters with 1 share at an almost exact price (S+vs=3 before the victim, V ~ 0.4514*2^256); the victim's deposit adds T ~ 0.302*2^256 tTokens and mints floor(3T/(V+1)) = floor(2.0077) = 2; the attacker's exit captures part of the 0.0077-share remainder (~0.15% gain on its entry). Round-1 illustration (zero-mint extreme case): S=0, V=1, vs=1, rate=0.5e18; attacker wraps 5 -> 2 shares; victim's deposit(1) adds 2 tTokens and mints 0; attacker gets 6 back for 5."
+        },
+        "sandwichFromNoSharesUnwrap_Donate_Unwrap": "VERIFIED",
+        "sandwichFromNoSharesUnwrap_Donate_Redeem": "VERIFIED",
+        "sandwichFromNoSharesRedeem_Donate_Unwrap": "VERIFIED",
+        "sandwichFromNoSharesRedeem_Donate_Redeem": "VERIFIED",
+        "skipped_exit_side_with_wrap_or_deposit_front_run": "SKIPPED narrower rules (not expected-to-fail; not in the final run): the 8 rules sandwichFromNoShares{Unwrap,Redeem}_{Wrap,Deposit}_{Unwrap,Redeem} were removed after TIMEOUT in run 4 (job 37490660) and again in run 5 (job 48d75ee6, -splitParallel) - prover limitation. The exit-side zero-share sandwich with a wrap/deposit front run is UNPROVEN. No Timeout Resolver call was used: the orchestrator allotted none in this run, to keep cloud cost within the prover budget the user's free tier covers; the key's Runs API scopes were not checked."
+      },
+      "formalized": true
+    },
+    "donation_cannot_zero_a_deposit": {
+      "clauses": {
+        "1": {
+          "text": "before a victim's wrap(t)",
+          "rules": {
+            "donationCannotZeroWrap": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F1 (causal: victim mints > 0 alone, 0 after the attack)",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "V~2^254, victim's wrap(4) alone mints 1; attacker donates then wraps 13 (3 shares); victim's wrap(4) mints 0."
+            },
+            "donationCannotZeroWrapFromEmpty": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F1 (empty state)",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Empty, vs<=2: attacker (111 tTokens) donates 12, wraps 4 (0 shares); victim (169 tTokens) wraps 8 -> floor(8*vs/17)=0; without the attack it would mint 8*vs (runs 6 and 7)."
+            }
+          }
+        },
+        "2": {
+          "text": "before a victim's deposit(a)",
+          "rules": {
+            "donationCannotZeroDeposit": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F1 (causal)",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Small conserving witness (run 4, job b4acce16): V=1, victim deposit(5) alone adds 2 tTokens and mints 2; attacker (13 tTokens) wraps 7 (7 shares) and donates 12 -> V=20; victim's deposit(5) adds 2 and mints 0."
+            },
+            "donationCannotZeroDepositFromEmpty": {
+              "status": "VIOLATED",
+              "expected_to_fail": "FINDING F1 (empty state)",
+              "modelling": "Funded-ledger modelling decision: reachable only if the in-contract ledgers stand in for funded token balances (literal deployment keeps all ledgers zero); witness respects tToken conservation (involved accounts + wrapper <= 2^256-1, unread accounts zero).",
+              "witness": "Empty: attacker wraps 2^256-8 (1:1 shares) then donates 6; victim deposit(3) adds 1 tToken and mints 0. Round 1 small witness: vs=2, attacker wraps 10 (20 shares), donates 12; deposit(8) adds 1 and mints 0."
+            }
+          }
+        }
+      },
+      "formalized": true,
+      "note": "Round 1's unconditional rules replaced by causal rules (snapshot, victim alone mints > 0, then attack + victim)."
+    }
+  },
+  "invariant_requests": []
+}

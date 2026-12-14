@@ -1,0 +1,5 @@
+**/.certora_internal
+**/.CertoraProverLiteReports
+out/
+cache/
+certora/solc-bin/
